@@ -1,0 +1,1305 @@
+/* =========================================================
+   Grade 12 Advanced Functions – Interactive Glossary
+   Unit 1: Chapter 5 (Rational Functions, Equations, and Inequalities)
+   Unit 2: Chapter 7 (Trigonometric Identities and Equations)
+   Source of definitions and problems: Nelson Advanced Functions 12
+
+   Math markup used in the text below:
+     #f{numerator}{denominator}  -> a fraction with a division bar
+     #r{expression}              -> a square root with a radical sign
+     **text**                    -> bold text
+   A line that starts with "= " is centred (used for equations).
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. GLOSSARY DATA (organized with JavaScript objects)
+   --------------------------------------------------------- */
+
+const units = {
+  unit1: "Unit 1 – Chapter 5: Rational Functions, Equations, and Inequalities",
+  unit2: "Unit 2 – Chapter 7: Trigonometric Identities and Equations"
+};
+
+const glossary = [
+  /* ===================== UNIT 1 – CHAPTER 5 ===================== */
+  {
+    unit: "unit1",
+    term: "Rational Function",
+    page: "p. 258 (Lesson 5.2, margin definition)",
+    definition: [
+      `a function that can be expressed as`,
+      `= f(x) = #f{p(x)}{q(x)}`,
+      `where p(x) and q(x) are polynomial functions, q(x) ≠ 0 (e.g.,`,
+      `= f(x) = #f{3x² − 1}{x + 1}, x ≠ −1,   and   f(x) = #f{1 − x}{x²}, x ≠ 0,`,
+      `are rational functions, but`,
+      `= f(x) = #f{1 + x}{#r{2 − x}}, x ≠ 2,`,
+      `is not because its denominator is not a polynomial)`
+    ],
+    problemSource: "Chapter Review, p. 308, #4",
+    problem: [
+      `The population of locusts in a Prairie town over the last 50 years is modelled by the function`,
+      `= f(x) = #f{75x}{x² + 3x + 2}`,
+      `The locust population is given in hundreds of thousands. Describe the locust population in the town over time, where x is time in years.`
+    ],
+    solution: [
+      `**Step 1.** Factor the denominator.`,
+      `= f(x) = #f{75x}{(x + 1)(x + 2)}`,
+      `**Step 2.** Domain in context: 0 ≤ x ≤ 50. The denominator is zero at x = −1 and x = −2, which are outside this domain, so the model has no breaks.`,
+      `**Step 3.** Starting value:`,
+      `= f(0) = #f{75(0)}{(0 + 1)(0 + 2)} = #f{0}{2} = 0`,
+      `**Step 4.** End behaviour: the degree of the numerator (1) is less than the degree of the denominator (2), so y = 0 is a horizontal asymptote.`,
+      `**Step 5.** Table of values (in hundred thousands): f(1) = 12.50, f(1.41) = 12.87, f(2) = 12.50, f(5) = 8.93, f(10) = 5.68, f(25) = 2.67, f(50) = 1.41.`,
+      `**Step 6.** The maximum feature on a graphing calculator gives a maximum of about 12.87 when x ≈ 1.41.`,
+      `**Answer:** The population grows quickly to a peak of about 1 287 000 locusts after about 1.4 years. After that it declines steadily, to about 141 000 after 50 years. It keeps approaching 0 (the horizontal asymptote) but never reaches it.`
+    ],
+    challengeSource: "p. 274, #14",
+    challenge: [
+      `Let`,
+      `= f(x) = #f{3x − 1}{x² − 2x − 3},     g(x) = #f{x³ + 8}{x² + 9},`,
+      `= h(x) = #f{x³ − 3x}{x + 1},     m(x) = #f{x² + x − 12}{x² − 4}`,
+      `a) Which of these rational functions has a horizontal asymptote?`,
+      `b) Which has an oblique asymptote?`,
+      `c) Which has no vertical asymptote?`,
+      `d) Graph y = m(x), showing the asymptotes and intercepts.`
+    ]
+  },
+  {
+    unit: "unit1",
+    term: "Asymptote",
+    page: "p. 606 (Glossary)",
+    definition: [
+      `A line that the graph of a relation or function gets closer and closer to, but never meets, on some part of its domain`
+    ],
+    problemSource: "p. 274, #9",
+    problem: [
+      `The function`,
+      `= I(t) = #f{15t + 25}{t}`,
+      `gives the value of an investment, in thousands of dollars, over t years.`,
+      `a) What is the value of the investment after 2 years?`,
+      `b) What is the value of the investment after 1 year?`,
+      `c) What is the value of the investment after 6 months?`,
+      `d) There is an asymptote on the graph of the function at t = 0. Does this make sense? Explain why or why not.`,
+      `e) Choose a very small value of t (a value near zero). Calculate the value of the investment at this time. Do you think that the function is accurate at this time? Why or why not?`,
+      `f) As time passes, what will the value of the investment approach?`
+    ],
+    solution: [
+      `First rewrite the function by dividing each term by t:`,
+      `= I(t) = #f{15t}{t} + #f{25}{t} = 15 + #f{25}{t}`,
+      `**a)** Value after 2 years:`,
+      `= I(2) = #f{15(2) + 25}{2} = #f{55}{2} = 27.5`,
+      `The value is $27 500.`,
+      `**b)** Value after 1 year:`,
+      `= I(1) = #f{15(1) + 25}{1} = 40`,
+      `The value is $40 000.`,
+      `**c)** 6 months = 0.5 years:`,
+      `= I(0.5) = #f{15(0.5) + 25}{0.5} = #f{32.5}{0.5} = 65`,
+      `The value is $65 000.`,
+      `**d)** The vertical asymptote is at t = 0 because the denominator is 0 there and the numerator (25) is not. This does not make sense in reality. An investment starts with a fixed, finite value, but the model says the value becomes extremely large as t gets close to 0.`,
+      `**e)** Let t = 0.01:`,
+      `= I(0.01) = #f{15(0.01) + 25}{0.01} = #f{25.15}{0.01} = 2515`,
+      `That is $2 515 000, which is not accurate. The investment would not be worth millions of dollars after a few days and then drop. The model breaks down near the asymptote.`,
+      `**f)** As t gets larger, 25/t gets closer to 0:`,
+      `= as t → ∞,   #f{25}{t} → 0,   so I(t) → 15`,
+      `The horizontal asymptote is I = 15, so the value approaches $15 000.`
+    ],
+    challengeSource: "Chapter Review, p. 309, #15",
+    challenge: [
+      `Describe what happens to the slope of a tangent line on the graph of a rational function as the x-coordinate of the point of tangency`,
+      `a) gets closer and closer to the vertical asymptote.`,
+      `b) grows larger in both the positive and negative direction.`
+    ]
+  },
+  {
+    unit: "unit1",
+    term: "Vertical Asymptote",
+    page: "p. 611 (Glossary)",
+    definition: [
+      `An asymptote that takes the form of a vertical line`
+    ],
+    problemSource: "p. 257, #12",
+    problem: [
+      `A chemical company is testing the effectiveness of a new cleaning solution for killing bacteria. The test involves introducing the solution into a sample that contains approximately 10 000 bacteria. The number of bacteria remaining, b(t), over time, t, in seconds is given by the equation`,
+      `= b(t) = 10 000 · #f{1}{t}`,
+      `a) How many bacteria will be left after 20 s?`,
+      `b) After how many seconds will only 5000 bacteria be left?`,
+      `c) After how many seconds will only one bacterium be left?`,
+      `d) This model is not always accurate. Determine what sort of inaccuracies this model might have. Assume that the solution was introduced at t = 0.`,
+      `e) Based on these inaccuracies, what should the domain and range of the equation be?`
+    ],
+    solution: [
+      `The function can be written as`,
+      `= b(t) = #f{10 000}{t}`,
+      `**a)** After 20 s:`,
+      `= b(20) = #f{10 000}{20} = 500`,
+      `There will be 500 bacteria left.`,
+      `**b)** Set b(t) = 5000 and solve:`,
+      `= 5000 = #f{10 000}{t}   ⟹   5000t = 10 000   ⟹   t = 2`,
+      `Only 5000 bacteria are left after 2 s.`,
+      `**c)** Set b(t) = 1 and solve:`,
+      `= 1 = #f{10 000}{t}   ⟹   t = 10 000`,
+      `One bacterium is left after 10 000 s (about 2 h 47 min).`,
+      `**d)** The denominator is 0 at t = 0, so there is a vertical asymptote at t = 0. As t approaches 0, b(t) grows without limit. For example,`,
+      `= b(0.5) = #f{10 000}{0.5} = 20 000`,
+      `but the sample only had about 10 000 bacteria. The model also gives decimals, such as b(3) ≈ 3333.3, but bacteria are whole numbers. Finally, b(t) never reaches 0 (the horizontal asymptote is b = 0), so the model says the bacteria are never completely killed.`,
+      `**e)** The model only makes sense when 1 ≤ b(t) ≤ 10 000, which happens when 1 ≤ t ≤ 10 000.`,
+      `= Domain: {t ∈ R | 1 ≤ t ≤ 10 000}      Range: {b ∈ R | 1 ≤ b ≤ 10 000}`
+    ],
+    challengeSource: "Mid-Chapter Review, p. 277, #8",
+    challenge: [
+      `For the function`,
+      `= f(x) = #f{7x − m}{2 − nx}`,
+      `find the values of m and n such that the vertical asymptote is at x = 6 and the x-intercept is 5.`
+    ]
+  },
+  {
+    unit: "unit1",
+    term: "Horizontal Asymptote",
+    page: "p. 608 (Glossary)",
+    definition: [
+      `An asymptote that takes the form of a horizontal line`
+    ],
+    problemSource: "p. 274, #10",
+    problem: [
+      `An amount of chlorine is added to a swimming pool that contains pure water. The concentration of chlorine, c, in the pool at t hours is given by`,
+      `= c(t) = #f{2t}{2 + t}`,
+      `where c is measured in milligrams per litre. What happens to the concentration of chlorine in the pool during the 24 h period after the chlorine is added?`
+    ],
+    solution: [
+      `**Step 1.** The function has the form (ax + b)/(cx + d), with a = 2 and c = 1. For this form, the horizontal asymptote is the ratio of the leading coefficients:`,
+      `= y = #f{a}{c} = #f{2}{1} = 2`,
+      `So the horizontal asymptote is c = 2 mg/L.`,
+      `**Step 2.** The vertical asymptote, t = −2, is outside the domain t ≥ 0, so it does not affect the pool.`,
+      `**Step 3.** Find some values:`,
+      `= c(2) = #f{2(2)}{2 + 2} = #f{4}{4} = 1          c(24) = #f{2(24)}{2 + 24} = #f{48}{26} ≈ 1.85`,
+      `Other values: c(1) ≈ 0.67, c(6) = 1.50, c(12) ≈ 1.71.`,
+      `**Answer:** The concentration starts at 0 mg/L and rises quickly at first, reaching 1 mg/L after only 2 h. After that it increases more and more slowly, reaching about 1.85 mg/L after 24 h. It approaches 2 mg/L (the horizontal asymptote) but never reaches it.`
+    ],
+    challengeSource: "Mid-Chapter Review, p. 277, #7",
+    challenge: [
+      `Kevin is trying to develop a reciprocal function to model some data that he has. He wants the horizontal asymptote to be y = 7. He also wants the graph to decrease and approach y = 7 as x approaches infinity, so he chooses the equation`,
+      `= y = #f{7x + 6}{x}`,
+      `Then he decides that he needs the vertical asymptote to be x = −1, so he changes the equation to`,
+      `= y = #f{7x + 6}{x + 1}`,
+      `What happened to the graph of Kevin's function? Did it give him the result he wanted? Explain why or why not.`
+    ]
+  },
+  {
+    unit: "unit1",
+    term: "Oblique Asymptote",
+    page: "p. 260 (Lesson 5.2, margin definition)",
+    definition: [
+      `an asymptote that is neither vertical nor horizontal, but slanted`
+    ],
+    problemSource: "Chapter Review, p. 308, #3 d)",
+    problem: [
+      `For each function, determine the equations of any vertical asymptotes, the locations of any holes, and the existence of any horizontal or oblique asymptotes.`,
+      `= d)   y = #f{3x² − 2}{x − 1}`
+    ],
+    solution: [
+      `**Step 1.** Holes: check the numerator at x = 1.`,
+      `= 3(1)² − 2 = 1 ≠ 0`,
+      `There is no common factor, so there is no hole.`,
+      `**Step 2.** Vertical asymptote: the denominator is 0 at x = 1 and the numerator is not, so the vertical asymptote is x = 1.`,
+      `**Step 3.** The numerator's degree (2) is exactly one more than the denominator's degree (1). So there is an oblique asymptote and no horizontal asymptote.`,
+      `**Step 4.** Divide 3x² + 0x − 2 by x − 1 using long division:`,
+      `= 3x(x − 1) = 3x² − 3x;   subtract: (3x² + 0x) − (3x² − 3x) = 3x`,
+      `= bring down −2:   3x − 2`,
+      `= 3(x − 1) = 3x − 3;   subtract: (3x − 2) − (3x − 3) = 1`,
+      `The quotient is 3x + 3 and the remainder is 1, so`,
+      `= y = 3x + 3 + #f{1}{x − 1}`,
+      `**Step 5.** As x gets very large or very small, the remainder term disappears:`,
+      `= as x → ±∞,   #f{1}{x − 1} → 0,   so y → 3x + 3`,
+      `**Answer:** The function has a vertical asymptote at x = 1, no holes, no horizontal asymptote, and the oblique asymptote y = 3x + 3.`
+    ],
+    challengeSource: "p. 274, #13",
+    challenge: [
+      `Use long division to rewrite`,
+      `= f(x) = #f{2x³ − 7x² + 8x − 5}{x − 1}`,
+      `in the form`,
+      `= f(x) = ax² + bx + c + #f{k}{x − 1}`,
+      `What does this tell you about the end behaviour of the function? Graph the function. Include all asymptotes in your graph. Write the equations of the asymptotes.`
+    ]
+  },
+  {
+    unit: "unit1",
+    term: "Point Discontinuity (Hole)",
+    page: "p. 276 (Mid-Chapter Review)",
+    definition: [
+      `If a value of x can be zero in both the numerator and the denominator of a rational function (that is, if the numerator and denominator have a common linear factor), the result is a hole. This type of discontinuity is called a point discontinuity.`
+    ],
+    problemSource: "Mid-Chapter Review, p. 277, #9",
+    problem: [
+      `Create a rational function that has a domain of {x ∈ R | x ≠ −2} and no vertical asymptote. Describe the graph of this function.`
+    ],
+    solution: [
+      `**Step 1.** The only value removed from the domain is x = −2, so the denominator must be zero only at x = −2. Use x + 2 as the denominator.`,
+      `**Step 2.** For there to be no vertical asymptote at x = −2, the numerator must also be zero there. So x + 2 must be a common factor, which makes a hole instead.`,
+      `**Step 3.** Choose a numerator that has x + 2 as a factor, such as x² − 4:`,
+      `= f(x) = #f{x² − 4}{x + 2} = #f{(x − 2)(x + 2)}{x + 2}`,
+      `**Step 4.** Divide out the common factor:`,
+      `= f(x) = x − 2,   x ≠ −2`,
+      `**Step 5.** Find the hole by substituting x = −2 into the simplified form:`,
+      `= y = −2 − 2 = −4   ⟹   hole at (−2, −4)`,
+      `**Answer:** The graph is the straight line y = x − 2 (slope 1, y-intercept −2, x-intercept 2) with an open circle at (−2, −4). It has no vertical or horizontal asymptotes. Any function of the form`,
+      `= f(x) = #f{(x + 2) g(x)}{x + 2},   where g(x) is a polynomial,`,
+      `would also work.`
+    ],
+    challengeSource: "p. 262, #3 c)",
+    challenge: [
+      `Write an equation for a rational function with the properties as given.`,
+      `c) a hole at x = −2 and a vertical asymptote at x = 1`
+    ]
+  },
+  {
+    unit: "unit1",
+    term: "Rational Expression",
+    page: "p. 609 (Glossary)",
+    definition: [
+      `A quotient of polynomials; for example,`,
+      `= #f{2x − 1}{3x}, x ≠ 0`
+    ],
+    problemSource: "p. 287, #11",
+    problem: [
+      `Tayla purchased a large box of comic books for $300. She gave 15 of the comic books to her brother and then sold the rest on an Internet website for $330, making a profit of $1.50 on each one. How many comic books were in the box? What was the original price of each comic book?`
+    ],
+    solution: [
+      `**Step 1.** Let n be the number of comic books in the box (n > 15).`,
+      `**Step 2.** Write each price per book as a rational expression. She sold n − 15 books.`,
+      `= original price per book = #f{300}{n}          selling price per book = #f{330}{n − 15}`,
+      `**Step 3.** Profit per book is selling price minus original price:`,
+      `= #f{330}{n − 15} − #f{300}{n} = 1.5,     n ≠ 0, n ≠ 15`,
+      `**Step 4.** Multiply every term by the LCD, n(n − 15), and simplify:`,
+      `= 330n − 300(n − 15) = 1.5n(n − 15)`,
+      `= 330n − 300n + 4500 = 1.5n² − 22.5n`,
+      `= 0 = 1.5n² − 52.5n − 4500`,
+      `= 0 = n² − 35n − 3000     (divide by 1.5)`,
+      `= 0 = (n − 75)(n + 40)`,
+      `**Step 5.** So n = 75 or n = −40. Reject −40, since the number of books cannot be negative.`,
+      `**Step 6.** Original price:`,
+      `= #f{300}{75} = 4.00`,
+      `**Step 7.** Check: she sold 75 − 15 = 60 books.`,
+      `= #f{330}{60} = 5.50,     5.50 − 4.00 = 1.50 ✓`,
+      `**Answer:** There were 75 comic books, and each originally cost $4.00.`
+    ],
+    challengeSource: "Chapter Self-Test, p. 310, #4",
+    challenge: [
+      `A company purchases x kilograms of steel for $2249.52. The company processes the steel and turns it into parts that can be used in other factories. After this process, the total mass of the steel has dropped by 25 kg (due to trimmings, scrap, and so on), but the value of the steel has increased to $10 838.52. The company has made a profit of $2/kg. What was the original mass of the steel? What is the original cost per kilogram?`
+    ]
+  },
+  {
+    unit: "unit1",
+    term: "Restrictions",
+    page: "p. 610 (Glossary)",
+    definition: [
+      `The values of the variable(s) in a function or expression that cause the function or expression to be undefined; the zeros of the denominator, or the numbers that are not in the domain of the function`
+    ],
+    problemSource: "p. 286, #9",
+    problem: [
+      `The Greek mathematician Pythagoras is credited with the discovery of the Golden Rectangle. This is considered to be the rectangle with the dimensions that are the most visually appealing. In a Golden Rectangle, the length and width are related by the proportion`,
+      `= #f{l}{w} = #f{w}{l − w}`,
+      `A billboard with a length of 15 m is going to be built. What must its width be to form a Golden Rectangle?`
+    ],
+    solution: [
+      `**Step 1.** Substitute l = 15:`,
+      `= #f{15}{w} = #f{w}{15 − w}`,
+      `**Step 2.** Restrictions: the denominators cannot be zero, so w ≠ 0 and w ≠ 15. In this context the width must also be positive and shorter than the length, so 0 < w < 15.`,
+      `**Step 3.** Multiply both sides by w(15 − w) and rearrange:`,
+      `= 15(15 − w) = w²`,
+      `= 225 − 15w = w²`,
+      `= 0 = w² + 15w − 225`,
+      `**Step 4.** Use the quadratic formula:`,
+      `= w = #f{−15 ± #r{15² − 4(1)(−225)}}{2(1)} = #f{−15 ± #r{1125}}{2}`,
+      `= w ≈ #f{−15 + 33.54}{2} ≈ 9.27     or     w ≈ #f{−15 − 33.54}{2} ≈ −24.27`,
+      `**Step 5.** Reject −24.27 because it breaks the restriction 0 < w < 15.`,
+      `**Step 6.** Check:`,
+      `= #f{15}{9.27} ≈ 1.618          #f{9.27}{15 − 9.27} = #f{9.27}{5.73} ≈ 1.618 ✓`,
+      `**Answer:** The billboard must be about 9.27 m wide.`
+    ],
+    challengeSource: "p. 287, #15",
+    challenge: [
+      `Solve the following equation correct to two decimal places.`,
+      `= #f{x² − 6x + 5}{x² − 2x − 3} = #f{2 − 3x}{x² + 3x + 3}`
+    ]
+  },
+  {
+    unit: "unit1",
+    term: "Lowest Common Denominator",
+    page: "p. 608 (Glossary)",
+    definition: [
+      `The smallest multiple that is shared by two or more denominators`
+    ],
+    problemSource: "p. 286, #10",
+    problem: [
+      `The Turtledove Chocolate factory has two chocolate machines. Machine A takes s minutes to fill a case with chocolates, and machine B takes s + 10 minutes to fill a case. Working together, the two machines take 15 min to fill a case. Approximately how long does each machine take to fill a case?`
+    ],
+    solution: [
+      `**Step 1.** In 1 minute, machine A fills 1/s of a case, machine B fills 1/(s + 10) of a case, and together they fill 1/15 of a case:`,
+      `= #f{1}{s} + #f{1}{s + 10} = #f{1}{15},     s ≠ 0, s ≠ −10, s > 0`,
+      `**Step 2.** The lowest common denominator is 15s(s + 10). Multiply every term by it and simplify:`,
+      `= 15(s + 10) + 15s = s(s + 10)`,
+      `= 30s + 150 = s² + 10s`,
+      `= 0 = s² − 20s − 150`,
+      `**Step 3.** Use the quadratic formula:`,
+      `= s = #f{20 ± #r{(−20)² − 4(1)(−150)}}{2} = #f{20 ± #r{1000}}{2}`,
+      `= s ≈ #f{20 + 31.62}{2} ≈ 25.81     or     s ≈ #f{20 − 31.62}{2} ≈ −5.81`,
+      `**Step 4.** Reject the negative time, so s ≈ 25.81 and s + 10 ≈ 35.81.`,
+      `**Step 5.** Check:`,
+      `= #f{1}{25.81} + #f{1}{35.81} ≈ 0.0387 + 0.0279 = 0.0667 ≈ #f{1}{15} ✓`,
+      `**Answer:** Machine A takes about 25.8 min and machine B takes about 35.8 min to fill a case.`
+    ],
+    challengeSource: "p. 287, #13",
+    challenge: [
+      `Three employees work at a shipping warehouse. Tom can fill an order in s minutes. Paco can fill an order in s − 2 minutes. Carl can fill an order in s + 1 minutes. When Tom and Paco work together, they take about 1 minute and 20 seconds to fill an order. When Paco and Carl work together, they take about 1 minute and 30 seconds to fill an order.`,
+      `a) How long does each person take to fill an order?`,
+      `b) How long would all three of them, working together, take to fill an order?`
+    ]
+  },
+  {
+    unit: "unit1",
+    term: "Rational Inequality",
+    page: "p. 288 (Lesson 5.5, margin definition)",
+    definition: [
+      `a statement that one rational expression is less than or greater than another rational expression (e.g.,`,
+      `= #f{2x}{x + 3} > #f{x − 1}{5x}`,
+      `)`
+    ],
+    problemSource: "p. 297, #9",
+    problem: [
+      `The equation`,
+      `= f(t) = #f{5t}{t² + 3t + 2}`,
+      `models the bacteria count, in thousands, for a sample of tap water that is left to sit over time, t, in days. The equation`,
+      `= g(t) = #f{15t}{t² + 9}`,
+      `models the bacteria count, in thousands, for a sample of pond water that is also left to sit over several days. In both models, t > 0. Will the bacteria count for the tap water sample ever exceed the bacteria count for the pond water? Justify your answer.`
+    ],
+    solution: [
+      `**Step 1.** The tap water count exceeds the pond water count when f(t) > g(t):`,
+      `= #f{5t}{t² + 3t + 2} > #f{15t}{t² + 9}`,
+      `**Step 2.** Move everything to one side and factor:`,
+      `= #f{5t}{(t + 1)(t + 2)} − #f{15t}{t² + 9} > 0`,
+      `**Step 3.** Combine over the common denominator (t + 1)(t + 2)(t² + 9):`,
+      `= #f{5t(t² + 9) − 15t(t² + 3t + 2)}{(t + 1)(t + 2)(t² + 9)} > 0`,
+      `**Step 4.** Simplify the numerator:`,
+      `= 5t[t² + 9 − 3t² − 9t − 6] = 5t(−2t² − 9t + 3)`,
+      `= #f{5t(−2t² − 9t + 3)}{(t + 1)(t + 2)(t² + 9)} > 0`,
+      `**Step 5.** For t > 0, the factors 5t, (t + 1), (t + 2) and (t² + 9) are all positive. So the sign depends only on −2t² − 9t + 3, and we need`,
+      `= −2t² − 9t + 3 > 0     ⟺     2t² + 9t − 3 < 0`,
+      `**Step 6.** Find the zeros with the quadratic formula:`,
+      `= t = #f{−9 ± #r{9² − 4(2)(−3)}}{2(2)} = #f{−9 ± #r{105}}{4}   ⟹   t ≈ 0.31 or t ≈ −4.81`,
+      `**Step 7.** The parabola opens up, so 2t² + 9t − 3 < 0 between its zeros. With t > 0, this means 0 < t < 0.31.`,
+      `**Step 8.** Check: at t = 0.1, f = 0.2165 and g = 0.1665 (tap is higher). At t = 1, f = 0.8333 and g = 1.5 (pond is higher).`,
+      `**Answer:** Yes. The tap water count is higher than the pond water count for about the first 0.31 days (about 7.5 h). After that the pond water count is always higher.`
+    ],
+    challengeSource: "p. 297, #13",
+    challenge: [
+      `Solve`,
+      `= | #f{x}{x − 4} | ≥ 1`
+    ]
+  },
+  {
+    unit: "unit1",
+    term: "Average Rate of Change",
+    page: "p. 606 (Glossary)",
+    definition: [
+      `In a relation, the change in the quantity represented by the dependent variable (Δy) divided by the corresponding change in the quantity represented by the independent variable (Δx); for a function y = f(x), the average rate of change in the interval x₁ ≤ x ≤ x₂ is`,
+      `= #f{Δy}{Δx} = #f{f(x₂) − f(x₁)}{x₂ − x₁}`
+    ],
+    problemSource: "p. 305, #10 a)",
+    problem: [
+      `Suppose that the number of houses in a new subdivision after t months of development is modelled by`,
+      `= N(t) = #f{100t³}{100 + t³}`,
+      `where N is the number of houses and 0 ≤ t ≤ 12.`,
+      `a) Calculate the average rate of change in the number of houses built over the first 6 months.`
+    ],
+    solution: [
+      `**Step 1.** The interval is 0 ≤ t ≤ 6.`,
+      `**Step 2.** Evaluate the function at the endpoints:`,
+      `= N(0) = #f{100(0)³}{100 + 0³} = 0          N(6) = #f{100(6)³}{100 + 6³} = #f{21 600}{316} ≈ 68.35`,
+      `**Step 3.** Use the average rate of change formula:`,
+      `= #f{ΔN}{Δt} = #f{N(6) − N(0)}{6 − 0} = #f{68.35 − 0}{6} ≈ 11.39`,
+      `**Answer:** Over the first 6 months, houses were built at an average rate of about 11.4 houses per month. On the graph, this is the slope of the secant line through (0, 0) and (6, 68.35).`
+    ],
+    challengeSource: "Chapter Review, p. 309, #14",
+    challenge: [
+      `Given the function`,
+      `= f(x) = #f{2x}{x − 4}`,
+      `determine the coordinates of a point on f(x) where the slope of the tangent line equals the slope of the secant line that passes through A(5, 10) and B(8, 4).`
+    ]
+  },
+  {
+    unit: "unit1",
+    term: "Instantaneous Rate of Change",
+    page: "p. 608 (Glossary)",
+    definition: [
+      `The exact rate of change of a function y = f(x) at a specific value of the independent variable, x = a; estimated using average rates of change for small intervals of the independent variable that are very close to the value x = a`
+    ],
+    problemSource: "p. 304, #7",
+    problem: [
+      `When polluted water begins to flow into an unpolluted pond, the concentration of pollutant, c, in the pond at t minutes is modelled by`,
+      `= c(t) = #f{27t}{10 000 + 3t}`,
+      `where c is measured in kilograms per cubic metre. Determine the rate at which the concentration is changing after`,
+      `a) 1 h`,
+      `b) one week`
+    ],
+    solution: [
+      `Time is in minutes, so 1 h = 60 min and 1 week = 7 × 24 × 60 = 10 080 min. Estimate each instantaneous rate using a very small interval, h = 0.01:`,
+      `= instantaneous rate at t = a ≈ #f{c(a + h) − c(a)}{h}`,
+      `**a)** At a = 60:`,
+      `= c(60) = #f{27(60)}{10 000 + 3(60)} = #f{1620}{10 180} ≈ 0.159 135 6          c(60.01) ≈ 0.159 161 6`,
+      `= rate ≈ #f{0.159 161 6 − 0.159 135 6}{0.01} ≈ 0.0026 (kg/m³)/min`,
+      `**b)** At a = 10 080:`,
+      `= c(10 080) = #f{27(10 080)}{10 000 + 3(10 080)} = #f{272 160}{40 240} ≈ 6.763 419 5`,
+      `= c(10 080.01) ≈ 6.763 421 2`,
+      `= rate ≈ #f{6.763 421 2 − 6.763 419 5}{0.01} ≈ 0.000 17 (kg/m³)/min`,
+      `**Answer:** After 1 h, the concentration is rising by about 0.0026 kg/m³ per minute. After one week it is rising by only about 0.000 17 kg/m³ per minute, roughly 15 times slower. The concentration is levelling off toward its horizontal asymptote:`,
+      `= c = #f{27}{3} = 9 kg/m³`
+    ],
+    challengeSource: "p. 305, #13",
+    challenge: [
+      `The graph of the rational function`,
+      `= f(x) = #f{4x}{x² + 1}`,
+      `has been given the name Newton's Serpentine. Determine the equations for the tangents at the points where x = −#r{3}, 0, and #r{3}.`
+    ]
+  },
+
+  /* ===================== UNIT 2 – CHAPTER 7 ===================== */
+  {
+    unit: "unit2",
+    term: "Compound Angle",
+    page: "p. 394 (Lesson 7.2, margin definition)",
+    definition: [
+      `an angle that is created by adding or subtracting two or more angles`
+    ],
+    problemSource: "p. 400, #4 a) and e)",
+    problem: [
+      `Determine the exact value of each trigonometric ratio.`,
+      `a) sin 75°`,
+      `e) cos 105°`
+    ],
+    solution: [
+      `**a)** Write 75° as a compound angle of special angles, 75° = 45° + 30°, and use sin (a + b) = sin a cos b + cos a sin b:`,
+      `= sin 75° = sin (45° + 30°) = sin 45° cos 30° + cos 45° sin 30°`,
+      `= = (#f{#r{2}}{2})(#f{#r{3}}{2}) + (#f{#r{2}}{2})(#f{1}{2}) = #f{#r{6}}{4} + #f{#r{2}}{4} = #f{#r{6} + #r{2}}{4} ≈ 0.9659`,
+      `**e)** Write 105° = 60° + 45° and use cos (a + b) = cos a cos b − sin a sin b:`,
+      `= cos 105° = cos (60° + 45°) = cos 60° cos 45° − sin 60° sin 45°`,
+      `= = (#f{1}{2})(#f{#r{2}}{2}) − (#f{#r{3}}{2})(#f{#r{2}}{2}) = #f{#r{2} − #r{6}}{4} ≈ −0.2588`,
+      `The answer is negative, as it should be, because 105° is in quadrant II.`
+    ],
+    challengeSource: "p. 401, #17",
+    challenge: [
+      `Determine cot (x + y) in terms of cot x and cot y.`
+    ]
+  },
+  {
+    unit: "unit2",
+    term: "Compound Angle Formulas",
+    page: "p. 399 (Lesson 7.2, In Summary)",
+    definition: [
+      `The trigonometric ratios of compound angles are related to the trigonometric ratios of their component angles by the following compound angle formulas.`,
+      `**Addition Formulas**`,
+      `= sin (a + b) = sin a cos b + cos a sin b`,
+      `= cos (a + b) = cos a cos b − sin a sin b`,
+      `= tan (a + b) = #f{tan a + tan b}{1 − tan a tan b}`,
+      `**Subtraction Formulas**`,
+      `= sin (a − b) = sin a cos b − cos a sin b`,
+      `= cos (a − b) = cos a cos b + sin a sin b`,
+      `= tan (a − b) = #f{tan a − tan b}{1 + tan a tan b}`
+    ],
+    problemSource: "p. 401, #10",
+    problem: [
+      `α and β are acute angles in quadrant I, with`,
+      `= sin α = #f{7}{25}   and   cos β = #f{5}{13}`,
+      `Without using a calculator, determine the values of sin (α + β) and tan (α + β).`
+    ],
+    solution: [
+      `**Step 1.** Find the missing sides with the Pythagorean theorem. Both angles are in quadrant I, so all ratios are positive.`,
+      `= α: adjacent = #r{25² − 7²} = #r{576} = 24   ⟹   cos α = #f{24}{25},  tan α = #f{7}{24}`,
+      `= β: opposite = #r{13² − 5²} = #r{144} = 12   ⟹   sin β = #f{12}{13},  tan β = #f{12}{5}`,
+      `**Step 2.** Use the sine addition formula:`,
+      `= sin (α + β) = sin α cos β + cos α sin β = (#f{7}{25})(#f{5}{13}) + (#f{24}{25})(#f{12}{13}) = #f{35}{325} + #f{288}{325} = #f{323}{325}`,
+      `**Step 3.** Use the tangent addition formula:`,
+      `= tan (α + β) = #f{tan α + tan β}{1 − tan α tan β} = #f{#f{7}{24} + #f{12}{5}}{1 − (#f{7}{24})(#f{12}{5})} = #f{#f{323}{120}}{#f{36}{120}} = #f{323}{36}`,
+      `**Step 4.** Check using cos (α + β):`,
+      `= cos (α + β) = #f{24}{25} · #f{5}{13} − #f{7}{25} · #f{12}{13} = #f{36}{325},     #f{323 ÷ 325}{36 ÷ 325} = #f{323}{36} ✓`,
+      `**Answer:**`,
+      `= sin (α + β) = #f{323}{325}          tan (α + β) = #f{323}{36}`
+    ],
+    challengeSource: "Mid-Chapter Review, p. 411, #7",
+    challenge: [
+      `The expression a cos x + b sin x can be expressed in the form R cos (x − α), where`,
+      `= R = #r{a² + b²},     cos α = #f{a}{R},     sin α = #f{b}{R}`,
+      `Use this information to write an expression that is equivalent to`,
+      `= #r{3} cos x − 3 sin x`
+    ]
+  },
+  {
+    unit: "unit2",
+    term: "Double Angle Formulas",
+    page: "p. 406 (Lesson 7.3, In Summary)",
+    definition: [
+      `The double angle formulas show how the trigonometric ratios for a double angle, 2θ, are related to the trigonometric ratios for the original angle, θ.`,
+      `**Double Angle Formula for Sine**`,
+      `= sin 2θ = 2 sin θ cos θ`,
+      `**Double Angle Formulas for Cosine**`,
+      `= cos 2θ = cos² θ − sin² θ        cos 2θ = 2 cos² θ − 1        cos 2θ = 1 − 2 sin² θ`,
+      `**Double Angle Formula for Tangent**`,
+      `= tan 2θ = #f{2 tan θ}{1 − tan² θ}`
+    ],
+    problemSource: "p. 407, #9",
+    problem: [
+      `Jim needs to find the sine of #f{π}{8}. If he knows that`,
+      `= cos #f{π}{4} = #f{1}{#r{2}}`,
+      `how can he use this fact to find the sine of #f{π}{8}? What is his answer?`
+    ],
+    solution: [
+      `**Step 1.** π/4 is double π/8, so use the cosine double angle formula that only involves sine, with θ = π/8:`,
+      `= cos 2θ = 1 − 2 sin² θ   ⟹   cos #f{π}{4} = 1 − 2 sin² #f{π}{8}`,
+      `**Step 2.** Substitute and solve for sin² (π/8):`,
+      `= #f{1}{#r{2}} = 1 − 2 sin² #f{π}{8}`,
+      `= 2 sin² #f{π}{8} = 1 − #f{#r{2}}{2} = #f{2 − #r{2}}{2}`,
+      `= sin² #f{π}{8} = #f{2 − #r{2}}{4}`,
+      `**Step 3.** Take the square root:`,
+      `= sin #f{π}{8} = ± #f{#r{2 − #r{2}}}{2}`,
+      `**Step 4.** π/8 is in quadrant I, where sine is positive, so take the positive root:`,
+      `= sin #f{π}{8} = #f{#r{2 − #r{2}}}{2} ≈ 0.3827`
+    ],
+    challengeSource: "p. 408, #12",
+    challenge: [
+      `Use the appropriate compound angle formula and double angle formula to develop a formula for`,
+      `a) sin 3θ in terms of cos θ and sin θ`,
+      `b) cos 3θ in terms of cos θ and sin θ`,
+      `c) tan 3θ in terms of tan θ`
+    ]
+  },
+  {
+    unit: "unit2",
+    term: "Identity",
+    page: "p. 608 (Glossary)",
+    definition: [
+      `A mathematical statement that is true for all values of the given variables; any restrictions on the variables must be stated; for example, if an identity involves fractions, the denominator cannot be zero`
+    ],
+    problemSource: "p. 417, #2",
+    problem: [
+      `a) Use a graphing calculator to graph f(x) = sin x and g(x) = tan x cos x for −2π ≤ x ≤ 2π.`,
+      `b) Write a trigonometric identity based on your graphs.`,
+      `c) Simplify one side of your identity to prove it is true.`,
+      `d) This identity is true for all real numbers, except where cos x = 0. Explain why.`
+    ],
+    solution: [
+      `**a)** The two graphs lie exactly on top of each other. The only difference is that g(x) has holes where cos x = 0 (x = ±π/2 and x = ±3π/2).`,
+      `**b)** Because the graphs coincide:`,
+      `= sin x = tan x cos x`,
+      `**c)** Simplify the right side, using the quotient identity tan x = sin x/cos x:`,
+      `= RS = tan x cos x = (#f{sin x}{cos x})(cos x) = sin x = LS`,
+      `LS = RS, so the identity is true.`,
+      `**d)** tan x is a fraction with cos x in the denominator, so it is undefined when cos x = 0:`,
+      `= tan x = #f{sin x}{cos x} is undefined when cos x = 0, that is, at x = #f{π}{2} + kπ, k ∈ I`,
+      `At those values the right side does not exist, even though sin x does. So the identity must state the restriction x ≠ π/2 + kπ.`
+    ],
+    challengeSource: "p. 418, #17",
+    challenge: [
+      `Express 8 cos⁴ x in the form a cos 4x + b cos 2x + c. State the values of the constants a, b, and c.`
+    ]
+  },
+  {
+    unit: "unit2",
+    term: "Trigonometric Identity",
+    page: "p. 416 (Lesson 7.4, In Summary)",
+    definition: [
+      `A trigonometric identity states the equivalence of two trigonometric expressions. It is written as an equation that involves trigonometric ratios, and the solution set is all real numbers for which the expressions on both sides of the equation are defined. As a result, the equation has an infinite number of solutions.`
+    ],
+    problemSource: "p. 417, #8",
+    problem: [
+      `Prove that`,
+      `= #f{1 + tan x}{1 + cot x} = #f{1 − tan x}{cot x − 1}`
+    ],
+    solution: [
+      `Simplify each side separately, writing tan x = sin x/cos x and cot x = cos x/sin x.`,
+      `**Left side:**`,
+      `= LS = #f{1 + #f{sin x}{cos x}}{1 + #f{cos x}{sin x}} = #f{#f{cos x + sin x}{cos x}}{#f{sin x + cos x}{sin x}}     (common denominators)`,
+      `= = #f{cos x + sin x}{cos x} × #f{sin x}{sin x + cos x}     (multiply by the reciprocal)`,
+      `= = #f{sin x}{cos x} = tan x     (divide out sin x + cos x)`,
+      `**Right side:**`,
+      `= RS = #f{1 − #f{sin x}{cos x}}{#f{cos x}{sin x} − 1} = #f{#f{cos x − sin x}{cos x}}{#f{cos x − sin x}{sin x}}`,
+      `= = #f{cos x − sin x}{cos x} × #f{sin x}{cos x − sin x} = #f{sin x}{cos x} = tan x`,
+      `**Answer:** LS = RS = tan x, so the equation is an identity for all x where both sides are defined.`
+    ],
+    challengeSource: "p. 418, #12 and #13",
+    challenge: [
+      `Graph the expression`,
+      `= #f{sin x + sin 2x}{1 + cos x + cos 2x}`,
+      `and make a conjecture about another expression that is equivalent to this expression. Prove your conjecture.`
+    ]
+  },
+  {
+    unit: "unit2",
+    term: "Trigonometric Equation",
+    page: "p. 438 (Chapter Review)",
+    definition: [
+      `A trigonometric equation is true for one, several, or many values of the variable it contains.`
+    ],
+    problemSource: "Chapter Self-Test, p. 441, #5",
+    problem: [
+      `The depth of the ocean at a swim buoy can be modelled by the function`,
+      `= d(t) = 4 + 2 sin (#f{π}{6} t)`,
+      `where d is the depth of water in metres and t is the time in hours, if 0 ≤ t ≤ 24. Consider a day when t = 0 represents midnight. Determine when the depth of water is 3 m.`
+    ],
+    solution: [
+      `**Step 1.** Set d(t) = 3 and isolate the sine:`,
+      `= 3 = 4 + 2 sin (#f{π}{6} t)   ⟹   −1 = 2 sin (#f{π}{6} t)   ⟹   sin (#f{π}{6} t) = −#f{1}{2}`,
+      `**Step 2.** Let θ = (π/6)t. Since 0 ≤ t ≤ 24, θ covers two full cycles: 0 ≤ θ ≤ 4π.`,
+      `**Step 3.** The related acute angle is π/6 (from the 30–60–90 special triangle). Sine is negative in quadrants III and IV:`,
+      `= θ = π + #f{π}{6} = #f{7π}{6},     θ = 2π − #f{π}{6} = #f{11π}{6}`,
+      `**Step 4.** Add the period 2π to get the second cycle:`,
+      `= θ = #f{19π}{6},     θ = #f{23π}{6}`,
+      `**Step 5.** Convert back to time:`,
+      `= t = #f{6θ}{π}   ⟹   t = 7, 11, 19, 23`,
+      `**Step 6.** Check t = 7:`,
+      `= d(7) = 4 + 2 sin (#f{7π}{6}) = 4 + 2(−#f{1}{2}) = 3 ✓`,
+      `**Answer:** The water is 3 m deep at 7:00 a.m., 11:00 a.m., 7:00 p.m., and 11:00 p.m.`
+    ],
+    challengeSource: "p. 437, #13",
+    challenge: [
+      `Natasha is a marathon runner, and she likes to train on a 2π km stretch of rolling hills. The height, in kilometres, of the hills above sea level, relative to her home, can be modelled by the function`,
+      `= h(d) = 4 cos² d − 1`,
+      `where d is the distance travelled in kilometres. At what intervals in the stretch of rolling hills is the height above sea level, relative to Natasha's home, less than zero?`
+    ]
+  },
+  {
+    unit: "unit2",
+    term: "Counterexample",
+    page: "p. 607 (Glossary)",
+    definition: [
+      `An example that shows a general statement to be false`
+    ],
+    problemSource: "p. 417, #1 and #5 b)",
+    problem: [
+      `**#1** Jared claims that sin x = cos x is an identity, since`,
+      `= sin #f{π}{4} = cos #f{π}{4} = #f{#r{2}}{2}`,
+      `Use a counterexample to disprove his claim.`,
+      `**#5 b)** Give a counterexample to show that each equation is not an identity.`,
+      `= b)   1 − tan² x = sec² x`
+    ],
+    solution: [
+      `**#1** One value where both sides are equal does not prove an identity. An identity must be true for all values where both sides are defined. Try x = 0:`,
+      `= LS = sin 0 = 0          RS = cos 0 = 1          0 ≠ 1`,
+      `So sin x = cos x is not an identity, and x = 0 is a counterexample.`,
+      `**#5 b)** Try x = π/4:`,
+      `= LS = 1 − tan² #f{π}{4} = 1 − 1² = 0`,
+      `= RS = sec² #f{π}{4} = (#f{1}{cos #f{π}{4}})² = (#r{2})² = 2`,
+      `0 ≠ 2, so the equation is not an identity. (The Pythagorean identity is 1 + tan² x = sec² x.)`
+    ],
+    challengeSource: "p. 418, #15",
+    challenge: [
+      `Your friend wants to know whether the equation 2 sin x cos x = cos 2x is an identity. Explain how she can determine whether it is an identity. If it is an identity, explain how she can prove this. If it is not an identity, explain how she can change one side of the equation to make it an identity.`
+    ]
+  },
+  {
+    unit: "unit2",
+    term: "Principal Angle",
+    page: "p. 609 (Glossary)",
+    definition: [
+      `The counterclockwise angle between the initial arm and terminal arm of an angle in standard position; its value is between 0° and 360° (0 and 2π)`
+    ],
+    problemSource: "Getting Started, p. 386, #4",
+    problem: [
+      `P(−2, 2) lies on the terminal arm of an angle in standard position.`,
+      `a) Sketch the principal angle, θ.`,
+      `b) Determine the value of the related acute angle in radians.`,
+      `c) Determine the value of θ in radians.`
+    ],
+    solution: [
+      `**a)** Put the vertex at the origin and the initial arm along the positive x-axis. Draw the terminal arm from the origin through P(−2, 2), which is in quadrant II. Draw θ counterclockwise from the initial arm to the terminal arm.`,
+      `**b)** Drop a perpendicular from P to the x-axis. This makes a right triangle with legs 2 and 2, and hypotenuse`,
+      `= r = #r{(−2)² + 2²} = #r{8} = 2#r{2}`,
+      `The related acute angle β satisfies`,
+      `= tan β = #f{opposite}{adjacent} = #f{2}{2} = 1   ⟹   β = #f{π}{4}`,
+      `This is the 45–45–90 special triangle.`,
+      `**c)** In quadrant II, the principal angle is π minus the related acute angle:`,
+      `= θ = π − #f{π}{4} = #f{3π}{4}`
+    ],
+    challengeSource: "p. 437, #11",
+    challenge: [
+      `The quadratic trigonometric equation cot² x − b cot x + c = 0 has the solutions`,
+      `= #f{π}{6},  #f{π}{4},  #f{7π}{6},  and  #f{5π}{4}`,
+      `in the interval 0 ≤ x ≤ 2π. What are the values of b and c?`
+    ]
+  },
+  {
+    unit: "unit2",
+    term: "Related Acute Angle",
+    page: "p. 610 (Glossary)",
+    definition: [
+      `The acute angle between the terminal arm of an angle in standard position and the x-axis, when the terminal arm lies in quadrant II, III, or IV.`
+    ],
+    problemSource: "p. 427, #4",
+    problem: [
+      `Solve cos x = −0.8667, where 0° ≤ x ≤ 360°.`,
+      `a) How many solutions are possible?`,
+      `b) In which quadrants would you find the solutions?`,
+      `c) Determine the related angle for the equation, to the nearest degree.`,
+      `d) Determine all the solutions for the equation, to the nearest degree.`
+    ],
+    solution: [
+      `**a)** Cosine takes each value between −1 and 1 twice in one cycle, so there are 2 solutions.`,
+      `**b)** Cosine is negative in quadrants II and III (CAST rule).`,
+      `**c)** Use the positive value of the ratio to find the related angle:`,
+      `= β = cos⁻¹ (0.8667) ≈ 29.9° ≈ 30°`,
+      `**d)** Use the related angle in each quadrant:`,
+      `= Quadrant II: x = 180° − 30° = 150°          Quadrant III: x = 180° + 30° = 210°`,
+      `**Answer:** Check: cos 150° ≈ −0.8660 and cos 210° ≈ −0.8660. The solutions are x ≈ 150° and x ≈ 210°.`
+    ],
+    challengeSource: "Chapter Self-Test, p. 441, #4",
+    challenge: [
+      `The quadratic trigonometric equation a cos² x + b cos x − 1 = 0 has the solutions`,
+      `= #f{π}{3},  π,  and  #f{5π}{3}`,
+      `in the interval 0 ≤ x ≤ 2π. What are the values of a and b?`
+    ]
+  },
+  {
+    unit: "unit2",
+    term: "Special Triangle",
+    page: "p. 610 (Glossary)",
+    definition: [
+      `A right triangle whose angles measure 45°, 45°, and 90°`,
+      `= (#f{π}{4}, #f{π}{4}, and #f{π}{2})`,
+      `or 30°, 60°, and 90°`,
+      `= (#f{π}{6}, #f{π}{3}, and #f{π}{2});`,
+      `used to determine the exact values of trigonometric ratios that include these as principal or related angles`
+    ],
+    problemSource: "p. 427, #6 c), d), e)",
+    problem: [
+      `Determine the solutions for each equation, where 0 ≤ θ ≤ 2π.`,
+      `= c)  cos θ = #f{#r{3}}{2}          d)  sin θ = −#f{#r{3}}{2}          e)  cos θ = −#f{1}{#r{2}}`
+    ],
+    solution: [
+      `Use the 1–#r{3}–2 triangle (angles π/6, π/3, π/2) and the 1–1–#r{2} triangle (angles π/4, π/4, π/2).`,
+      `**c)** In the 30–60–90 triangle, cos (π/6) = #r{3}/2, so the related acute angle is π/6. Cosine is positive in quadrants I and IV:`,
+      `= θ = #f{π}{6}     or     θ = 2π − #f{π}{6} = #f{11π}{6}`,
+      `**d)** sin (π/3) = #r{3}/2, so the related acute angle is π/3. Sine is negative in quadrants III and IV:`,
+      `= θ = π + #f{π}{3} = #f{4π}{3}     or     θ = 2π − #f{π}{3} = #f{5π}{3}`,
+      `**e)** In the 45–45–90 triangle, cos (π/4) = 1/#r{2}, so the related acute angle is π/4. Cosine is negative in quadrants II and III:`,
+      `= θ = π − #f{π}{4} = #f{3π}{4}     or     θ = π + #f{π}{4} = #f{5π}{4}`
+    ],
+    challengeSource: "p. 428, #13",
+    challenge: [
+      `Solve`,
+      `= sin (x + #f{π}{4}) = #r{2} cos x   for 0 ≤ x ≤ 2π`
+    ]
+  },
+  {
+    unit: "unit2",
+    term: "Period",
+    page: "p. 609 (Glossary)",
+    definition: [
+      `The change in the independent variable (typically x) that corresponds to one cycle of a sinusoidal function; the cycle of a periodic function is the part of the graph that repeats`
+    ],
+    problemSource: "p. 428, #11",
+    problem: [
+      `A city's daily high temperature, in degrees Celsius, can be modelled by the function`,
+      `= t(d) = −28 cos #f{2π}{365} d + 10`,
+      `where d is the day of the year and 1 = January 1. On days when the temperature is approximately 32 °C or above, the air conditioners at city hall are turned on. During what days of the year are the air conditioners running at city hall?`
+    ],
+    solution: [
+      `**Step 1.** Find the period. It is exactly one cycle per year, so we only need to find one interval of days:`,
+      `= period = 2π ÷ #f{2π}{365} = 365 days`,
+      `**Step 2.** Set up the inequality. Dividing by −28 reverses the inequality sign:`,
+      `= −28 cos #f{2π}{365} d + 10 ≥ 32   ⟹   −28 cos #f{2π}{365} d ≥ 22   ⟹   cos #f{2π}{365} d ≤ −#f{22}{28} ≈ −0.7857`,
+      `**Step 3.** Let θ = (2π/365)d and first solve cos θ = −0.7857. Find the related angle, then use quadrants II and III, where cosine is negative:`,
+      `= β = cos⁻¹ (0.7857) ≈ 0.6669`,
+      `= θ = π − 0.6669 ≈ 2.4747          θ = π + 0.6669 ≈ 3.8085`,
+      `**Step 4.** cos θ ≤ −0.7857 between these two angles, so 2.4747 ≤ θ ≤ 3.8085. Convert to days:`,
+      `= d = #f{365θ}{2π}   ⟹   d ≈ #f{365(2.4747)}{2π} ≈ 143.8   and   d ≈ #f{365(3.8085)}{2π} ≈ 221.2`,
+      `**Step 5.** Check day 182 (mid-summer):`,
+      `= t(182) = −28 cos #f{2π(182)}{365} + 10 ≈ −28(−1) + 10 = 38 °C ≥ 32 °C ✓`,
+      `**Answer:** The air conditioners run from about day 144 to day 221, which is about May 24 to August 9 in a non-leap year.`
+    ],
+    challengeSource: "p. 428, #12",
+    challenge: [
+      `The height, in metres, of a nail in a water wheel above the surface of the water, as a function of time, can be modelled by the function`,
+      `= h(t) = −4 sin #f{π}{4}(t − 1) + 2.5`,
+      `where t is the time in seconds. During what periods of time is the nail below the water in the first 24 s that the wheel is rotating?`
+    ]
+  },
+  {
+    unit: "unit2",
+    term: "Argument",
+    page: "p. 606 (Glossary)",
+    definition: [
+      `The expression on which a function operates; for example, in sin (x + π), sin is the function and x + π is the argument`
+    ],
+    problemSource: "p. 437, #9 c)",
+    problem: [
+      `Solve each equation in the interval 0 ≤ x ≤ 2π. Round to two decimal places, if necessary.`,
+      `= c)   4 cos 2x + 10 sin x − 7 = 0`
+    ],
+    solution: [
+      `**Step 1.** The arguments do not match: cos 2x has argument 2x, but sin x has argument x. Rewrite cos 2x with a double angle formula that only involves sin x:`,
+      `= cos 2x = 1 − 2 sin² x`,
+      `**Step 2.** Substitute, simplify and factor:`,
+      `= 4(1 − 2 sin² x) + 10 sin x − 7 = 0`,
+      `= −8 sin² x + 10 sin x − 3 = 0`,
+      `= 8 sin² x − 10 sin x + 3 = 0`,
+      `= (4 sin x − 3)(2 sin x − 1) = 0`,
+      `**Step 3.** Solve each factor:`,
+      `= sin x = #f{1}{2}     or     sin x = #f{3}{4}`,
+      `**Step 4.** sin x = 1/2 gives the special angle π/6. Sine is positive in quadrants I and II:`,
+      `= x = #f{π}{6} ≈ 0.52          x = #f{5π}{6} ≈ 2.62`,
+      `**Step 5.** sin x = 3/4 gives a related angle from the calculator:`,
+      `= β = sin⁻¹ (0.75) ≈ 0.85   ⟹   x ≈ 0.85   and   x ≈ π − 0.85 ≈ 2.29`,
+      `**Step 6.** Check x = π/6:`,
+      `= 4 cos #f{π}{3} + 10 sin #f{π}{6} − 7 = 4(#f{1}{2}) + 10(#f{1}{2}) − 7 = 0 ✓`,
+      `**Answer:** The solutions are x ≈ 0.52, 0.85, 2.29, and 2.62.`
+    ],
+    challengeSource: "p. 437, #18",
+    challenge: [
+      `Solve the equation`,
+      `= 2 cos 3x + cos 2x + 1 = 0`
+    ]
+  }
+];
+
+/* ---------------------------------------------------------
+   2. PAGE ELEMENTS AND STATE
+   --------------------------------------------------------- */
+
+const canvas = document.getElementById("glossaryCanvas");
+const ctx = canvas.getContext("2d");
+const termSelect = document.getElementById("termSelect");
+
+const FONT = '"Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+const COLORS = {
+  navy: "#13237a",
+  text: "#1c2440",
+  muted: "#6a7394",
+  rule: "#c9cfe3",
+  accent: "#0a7c66",
+  warn: "#a3461a"
+};
+const PAD = 34;          // inner padding of the canvas
+const BODY_SIZE = 17;    // body text size in px
+const MIN_HEIGHT = 520;  // smallest canvas height
+
+let currentView = "welcome"; // which button was pressed last
+
+/* ---------------------------------------------------------
+   3. MATH TEXT ENGINE (fractions, roots, bold, wrapping)
+   --------------------------------------------------------- */
+
+// Turn a marked-up string into a list of tokens.
+function parseMath(str) {
+  let i = 0;
+  function parseSeq(insideBraces) {
+    const out = [];
+    let buf = "";
+    let bold = false;
+    const flush = () => {
+      if (buf) {
+        out.push({ type: "text", text: buf, bold });
+        buf = "";
+      }
+    };
+    while (i < str.length) {
+      if (insideBraces && str[i] === "}") {
+        flush();
+        i++;
+        return out;
+      }
+      if (str.startsWith("**", i)) {
+        flush();
+        bold = !bold;
+        i += 2;
+        continue;
+      }
+      if (str.startsWith("#f{", i)) {
+        flush();
+        i += 3;
+        const num = parseSeq(true);
+        if (str[i] === "{") i++;
+        const den = parseSeq(true);
+        out.push({ type: "frac", num, den });
+        continue;
+      }
+      if (str.startsWith("#r{", i)) {
+        flush();
+        i += 3;
+        out.push({ type: "root", inner: parseSeq(true) });
+        continue;
+      }
+      buf += str[i];
+      i++;
+    }
+    flush();
+    return out;
+  }
+  return parseSeq(false);
+}
+
+function fontString(size, bold, italic) {
+  return `${italic ? "italic " : ""}${bold ? "700 " : ""}${size}px ${FONT}`;
+}
+
+// Measure one token: width (w), height above baseline (a), depth below (d).
+function measureToken(tok, size, style) {
+  if (tok.type === "text") {
+    ctx.font = fontString(size, tok.bold || style.bold, style.italic);
+    return { w: ctx.measureText(tok.text).width, a: size * 0.78, d: size * 0.24 };
+  }
+  if (tok.type === "frac") {
+    const s = Math.max(12, size * 0.84);
+    const n = measureSeq(tok.num, s, style);
+    const dn = measureSeq(tok.den, s, style);
+    const axis = size * 0.32;
+    const gap = 3;
+    return {
+      w: Math.max(n.w, dn.w) + 10,
+      a: axis + gap + n.d + n.a,
+      d: -axis + gap + dn.a + dn.d,
+      n, dn, s, axis, gap
+    };
+  }
+  if (tok.type === "root") {
+    const m = measureSeq(tok.inner, size, style);
+    const rw = size * 0.62;
+    return { w: rw + m.w + 4, a: m.a + 5, d: Math.max(m.d, size * 0.24) + 1, m, rw };
+  }
+  return { w: 0, a: 0, d: 0 };
+}
+
+function measureSeq(seq, size, style) {
+  let w = 0;
+  let a = size * 0.78;
+  let d = size * 0.24;
+  for (const tok of seq) {
+    const m = measureToken(tok, size, style);
+    w += m.w;
+    a = Math.max(a, m.a);
+    d = Math.max(d, m.d);
+  }
+  return { w, a, d };
+}
+
+// Draw one token with its left edge at x and baseline at y. Returns its width.
+function drawToken(tok, x, y, size, style) {
+  const m = measureToken(tok, size, style);
+  ctx.fillStyle = style.color;
+  ctx.strokeStyle = style.color;
+  if (tok.type === "text") {
+    ctx.font = fontString(size, tok.bold || style.bold, style.italic);
+    ctx.fillText(tok.text, x, y);
+  } else if (tok.type === "frac") {
+    const barY = y - m.axis;
+    const centre = x + m.w / 2;
+    drawSeq(tok.num, centre - m.n.w / 2, barY - m.gap - m.n.d, m.s, style);
+    drawSeq(tok.den, centre - m.dn.w / 2, barY + m.gap + m.dn.a, m.s, style);
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(x + 3, barY);
+    ctx.lineTo(x + m.w - 3, barY);
+    ctx.stroke();
+  } else if (tok.type === "root") {
+    const top = y - m.a + 1;
+    const bottom = y + m.d - 1;
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(x + 1, y - size * 0.28);
+    ctx.lineTo(x + m.rw * 0.3, y - size * 0.36);
+    ctx.lineTo(x + m.rw * 0.58, bottom);
+    ctx.lineTo(x + m.rw, top);
+    ctx.lineTo(x + m.w, top);
+    ctx.stroke();
+    drawSeq(tok.inner, x + m.rw + 2, y, size, style);
+  }
+  return m.w;
+}
+
+function drawSeq(seq, x, y, size, style) {
+  for (const tok of seq) x += drawToken(tok, x, y, size, style);
+}
+
+// Split tokens into unbreakable "words" separated by spaces.
+function toWords(tokens) {
+  const words = [];
+  let current = [];
+  for (const tok of tokens) {
+    if (tok.type !== "text") {
+      current.push(tok);
+      continue;
+    }
+    const pieces = tok.text.split(/(\s+)/);
+    for (const piece of pieces) {
+      if (piece === "") continue;
+      if (/^\s+$/.test(piece)) {
+        if (current.length) words.push({ tokens: current });
+        current = [];
+        words.push({ space: true, tokens: [{ type: "text", text: piece, bold: tok.bold }] });
+      } else {
+        current.push({ type: "text", text: piece, bold: tok.bold });
+      }
+    }
+  }
+  if (current.length) words.push({ tokens: current });
+  return words;
+}
+
+// Break a marked-up string into lines that fit maxWidth.
+function layoutText(str, size, style, maxWidth) {
+  const words = toWords(parseMath(str));
+  const lines = [];
+  let line = { items: [], w: 0, a: size * 0.78, d: size * 0.24 };
+  const pushLine = () => {
+    while (line.items.length && line.items[line.items.length - 1].space) {
+      const last = line.items.pop();
+      line.w -= last.m.w;
+    }
+    lines.push(line);
+    line = { items: [], w: 0, a: size * 0.78, d: size * 0.24 };
+  };
+  for (const word of words) {
+    const m = measureSeq(word.tokens, size, style);
+    if (word.space && line.items.length === 0) continue;
+    if (!word.space && line.w + m.w > maxWidth && line.items.length) pushLine();
+    line.items.push({ tokens: word.tokens, m, space: !!word.space });
+    line.w += m.w;
+    line.a = Math.max(line.a, m.a);
+    line.d = Math.max(line.d, m.d);
+  }
+  if (line.items.length) pushLine();
+  return lines;
+}
+
+/* ---------------------------------------------------------
+   4. CANVAS DRAWING HELPERS
+   --------------------------------------------------------- */
+
+// Each block: { kind: "p" | "eq" | "label" | "note", text }
+function toBlocks(lines) {
+  return lines.map((s) =>
+    s.startsWith("= ") ? { kind: "eq", text: s.slice(2) } : { kind: "p", text: s }
+  );
+}
+
+function blockStyle(kind) {
+  if (kind === "eq") return { size: BODY_SIZE + 1, color: COLORS.text, bold: false, italic: false, before: 4, after: 10, center: true };
+  if (kind === "label") return { size: 14, color: COLORS.accent, bold: true, italic: false, before: 4, after: 8, center: false };
+  if (kind === "note") return { size: 15, color: COLORS.warn, bold: false, italic: true, before: 8, after: 6, center: false };
+  return { size: BODY_SIZE, color: COLORS.text, bold: false, italic: false, before: 2, after: 10, center: false };
+}
+
+// Set up the canvas size (sharp on high-resolution screens).
+function sizeCanvas(cssHeight) {
+  const cssWidth = canvas.parentElement.clientWidth || 900;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.style.height = cssHeight + "px";
+  canvas.width = Math.round(cssWidth * ratio);
+  canvas.height = Math.round(cssHeight * ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  return cssWidth;
+}
+
+// Draw a full "card": header + term name + content blocks.
+function renderCard(card) {
+  const cssWidth = canvas.parentElement.clientWidth || 900;
+  const maxW = cssWidth - PAD * 2;
+
+  // First pass: lay out everything to find the total height.
+  const laidOut = card.blocks.map((block) => {
+    const st = blockStyle(block.kind);
+    return { st, lines: layoutText(block.text, st.size, st, maxW) };
+  });
+  let contentHeight = 0;
+  for (const b of laidOut) {
+    contentHeight += b.st.before + b.st.after;
+    for (const ln of b.lines) contentHeight += ln.a + ln.d + 6;
+  }
+  const headerHeight = 124;
+  const footerHeight = card.footer ? 46 : 16;
+  const totalHeight = Math.max(MIN_HEIGHT, Math.ceil(headerHeight + contentHeight + footerHeight + PAD));
+
+  // Second pass: draw.
+  sizeCanvas(totalHeight);
+  ctx.clearRect(0, 0, cssWidth, totalHeight);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, cssWidth, totalHeight);
+  ctx.textBaseline = "alphabetic";
+
+  // Header
+  ctx.fillStyle = COLORS.muted;
+  ctx.font = fontString(12, true);
+  ctx.fillText(card.kicker.toUpperCase(), PAD, PAD + 4);
+
+  ctx.fillStyle = COLORS.navy;
+  ctx.font = fontString(16, true);
+  ctx.fillText(card.title.toUpperCase(), PAD, PAD + 28);
+
+  ctx.strokeStyle = COLORS.rule;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(PAD, PAD + 40);
+  ctx.lineTo(cssWidth - PAD, PAD + 40);
+  ctx.stroke();
+
+  ctx.fillStyle = COLORS.text;
+  ctx.font = fontString(26, true);
+  ctx.fillText(card.heading, PAD, PAD + 76);
+
+  // Content
+  let y = headerHeight + 6;
+  for (const b of laidOut) {
+    y += b.st.before;
+    for (const ln of b.lines) {
+      y += ln.a;
+      let x = b.st.center ? PAD + (maxW - ln.w) / 2 : PAD;
+      for (const item of ln.items) {
+        drawSeq(item.tokens, x, y, b.st.size, b.st);
+        x += item.m.w;
+      }
+      y += ln.d + 6;
+    }
+    y += b.st.after;
+  }
+
+  // Footer
+  if (card.footer) {
+    ctx.strokeStyle = COLORS.rule;
+    ctx.beginPath();
+    ctx.moveTo(PAD, totalHeight - 44);
+    ctx.lineTo(cssWidth - PAD, totalHeight - 44);
+    ctx.stroke();
+    ctx.fillStyle = COLORS.muted;
+    ctx.font = fontString(13, false, true);
+    ctx.fillText(card.footer, PAD, totalHeight - 20);
+  }
+}
+
+function selectedEntry() {
+  return glossary[Number(termSelect.value)];
+}
+
+function highlightButton(id) {
+  document.querySelectorAll(".buttons button").forEach((b) => b.classList.remove("active"));
+  if (id) document.getElementById(id).classList.add("active");
+}
+
+/* ---------------------------------------------------------
+   5. BUTTON FUNCTIONS (one function per button)
+   --------------------------------------------------------- */
+
+function showDefinition() {
+  const entry = selectedEntry();
+  currentView = "definition";
+  highlightButton("btnDefinition");
+  renderCard({
+    kicker: units[entry.unit],
+    title: "Mathematical Term – Definition",
+    heading: entry.term,
+    blocks: toBlocks(entry.definition),
+    footer: `Textbook page: ${entry.page} · Nelson Advanced Functions 12 (exact textbook wording)`
+  });
+}
+
+function showProblem() {
+  const entry = selectedEntry();
+  currentView = "problem";
+  highlightButton("btnProblem");
+  renderCard({
+    kicker: units[entry.unit],
+    title: "Problem",
+    heading: entry.term,
+    blocks: [{ kind: "label", text: `Source: Nelson Advanced Functions 12, ${entry.problemSource}` }].concat(toBlocks(entry.problem)),
+    footer: `Reference: ${entry.problemSource}`
+  });
+}
+
+function showSolution() {
+  const entry = selectedEntry();
+  currentView = "solution";
+  highlightButton("btnSolution");
+  renderCard({
+    kicker: units[entry.unit],
+    title: "Step-by-Step Solution",
+    heading: entry.term,
+    blocks: [{ kind: "label", text: `Solution to ${entry.problemSource}` }].concat(toBlocks(entry.solution)),
+    footer: `Problem reference: ${entry.problemSource}`
+  });
+}
+
+function showChallenge() {
+  const entry = selectedEntry();
+  currentView = "challenge";
+  highlightButton("btnChallenge");
+  renderCard({
+    kicker: units[entry.unit],
+    title: "Challenge Problem",
+    heading: entry.term,
+    blocks: [{ kind: "label", text: `Source: Nelson Advanced Functions 12, ${entry.challengeSource}` }]
+      .concat(toBlocks(entry.challenge))
+      .concat([{ kind: "note", text: "No solution is provided for the challenge problem. Try it yourself!" }]),
+    footer: `Reference: ${entry.challengeSource}`
+  });
+}
+
+function clearCanvas() {
+  currentView = "welcome";
+  highlightButton(null);
+  showWelcome();
+}
+
+function showWelcome() {
+  renderCard({
+    kicker: "Grade 12 Advanced Functions (MHF4U)",
+    title: "Interactive Mathematical Glossary",
+    heading: "Choose a term to begin",
+    blocks: [
+      { kind: "p", text: "1. Pick a mathematical term from the dropdown menu above." },
+      { kind: "p", text: "2. Press **Show Definition** to see the exact textbook definition." },
+      { kind: "p", text: "3. Press **Show the Problem** to see a related textbook problem." },
+      { kind: "p", text: "4. Press **Solution** for a complete step-by-step solution." },
+      { kind: "p", text: "5. Press **Challenge Problem** for a harder question (no solution given)." },
+      { kind: "p", text: "6. Press **Clear** to clear the display." },
+      { kind: "eq", text: "e.g.   f(x) = #f{p(x)}{q(x)}     and     sin 2θ = 2 sin θ cos θ" }
+    ],
+    footer: `${units.unit1}   |   ${units.unit2}`
+  });
+}
+
+/* ---------------------------------------------------------
+   6. SET UP THE DROPDOWN AND BUTTONS
+   --------------------------------------------------------- */
+
+function buildDropdown() {
+  Object.keys(units).forEach((unitKey) => {
+    const group = document.createElement("optgroup");
+    group.label = units[unitKey];
+    glossary.forEach((entry, index) => {
+      if (entry.unit !== unitKey) return;
+      const option = document.createElement("option");
+      option.value = index;
+      option.textContent = entry.term;
+      group.appendChild(option);
+    });
+    termSelect.appendChild(group);
+  });
+}
+
+function redrawCurrentView() {
+  if (currentView === "definition") showDefinition();
+  else if (currentView === "problem") showProblem();
+  else if (currentView === "solution") showSolution();
+  else if (currentView === "challenge") showChallenge();
+  else showWelcome();
+}
+
+document.getElementById("btnDefinition").addEventListener("click", showDefinition);
+document.getElementById("btnProblem").addEventListener("click", showProblem);
+document.getElementById("btnSolution").addEventListener("click", showSolution);
+document.getElementById("btnChallenge").addEventListener("click", showChallenge);
+document.getElementById("btnClear").addEventListener("click", clearCanvas);
+
+// When a new term is chosen, show its definition right away.
+termSelect.addEventListener("change", showDefinition);
+
+// Keep the drawing sharp and full-width if the window is resized.
+window.addEventListener("resize", redrawCurrentView);
+
+buildDropdown();
+showWelcome();
