@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 12 Advanced Functions – Mathematical Glossary</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Grade 12 Advanced Functions – Mathematical Glossary</h1>
+      <p class="units">
+        Unit 1: Chapter 5 – Rational Functions, Equations, and Inequalities
+        <span class="dot">•</span>
+        Unit 2: Chapter 7 – Trigonometric Identities and Equations
+      </p>
+      <p class="authors">Matthew Cheung &amp; Artem Huziienko · MHF4U · Source: <em>Nelson Advanced Functions 12</em></p>
+    </header>
+
+    <section class="controls">
+      <label for="termSelect">Select a mathematical term:</label>
+      <select id="termSelect"></select>
+    </section>
+
+    <section class="buttons">
+      <button id="btnDefinition" type="button">Show Definition</button>
+      <button id="btnProblem" type="button">Show the Problem</button>
+      <button id="btnSolution" type="button">Solution</button>
+      <button id="btnChallenge" type="button">Challenge Problem</button>
+      <button id="btnClear" type="button" class="secondary">Clear</button>
+    </section>
+
+    <section class="canvas-wrap">
+      <canvas id="glossaryCanvas" aria-label="Glossary display"></canvas>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
