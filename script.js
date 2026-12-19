@@ -867,15 +867,29 @@ const ctx = canvas.getContext("2d");
 const termSelect = document.getElementById("termSelect");
 
 const FONT = '"Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-const COLORS = {
-  navy: "#13237a",
-  text: "#1c2440",
-  muted: "#6a7394",
-  rule: "#c9cfe3",
-  accent: "#0a7c66",
-  warn: "#a3461a"
+// Canvas colours for each theme (matches the CSS theme colours).
+const THEMES = {
+  light: {
+    bg: "#ffffff",
+    navy: "#3b4fd8",
+    text: "#1a2140",
+    muted: "#646e90",
+    rule: "#e1e5f1",
+    accent: "#0f9d7a",
+    warn: "#b4531f"
+  },
+  dark: {
+    bg: "#161b2e",
+    navy: "#9aa7ff",
+    text: "#e8ebf7",
+    muted: "#9aa3c5",
+    rule: "#2c3456",
+    accent: "#4fd8b0",
+    warn: "#f2a86e"
+  }
 };
-const PAD = 34;          // inner padding of the canvas
+let COLORS = THEMES.light;
+let PAD = 34;            // inner padding of the canvas (smaller on phones)
 const BODY_SIZE = 17;    // body text size in px
 const MIN_HEIGHT = 520;  // smallest canvas height
 
@@ -1096,9 +1110,25 @@ function sizeCanvas(cssHeight) {
   return cssWidth;
 }
 
+// Draw one line of text, shrinking it (and if needed shortening it with "…") so it fits.
+function fillFitted(text, x, y, size, bold, italic, maxWidth) {
+  let s = size;
+  ctx.font = fontString(s, bold, italic);
+  while (ctx.measureText(text).width > maxWidth && s > 10) {
+    s -= 1;
+    ctx.font = fontString(s, bold, italic);
+  }
+  let shown = text;
+  while (ctx.measureText(shown).width > maxWidth && shown.length > 1) {
+    shown = shown.slice(0, -2) + "…";
+  }
+  ctx.fillText(shown, x, y);
+}
+
 // Draw a full "card": header + term name + content blocks.
 function renderCard(card) {
   const cssWidth = canvas.parentElement.clientWidth || 900;
+  PAD = cssWidth < 520 ? 20 : 34;
   const maxW = cssWidth - PAD * 2;
 
   // First pass: lay out everything to find the total height.
@@ -1118,18 +1148,16 @@ function renderCard(card) {
   // Second pass: draw.
   sizeCanvas(totalHeight);
   ctx.clearRect(0, 0, cssWidth, totalHeight);
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = COLORS.bg;
   ctx.fillRect(0, 0, cssWidth, totalHeight);
   ctx.textBaseline = "alphabetic";
 
   // Header
   ctx.fillStyle = COLORS.muted;
-  ctx.font = fontString(12, true);
-  ctx.fillText(card.kicker.toUpperCase(), PAD, PAD + 4);
+  fillFitted(card.kicker.toUpperCase(), PAD, PAD + 4, 12, true, false, maxW);
 
   ctx.fillStyle = COLORS.navy;
-  ctx.font = fontString(16, true);
-  ctx.fillText(card.title.toUpperCase(), PAD, PAD + 28);
+  fillFitted(card.title.toUpperCase(), PAD, PAD + 28, 16, true, false, maxW);
 
   ctx.strokeStyle = COLORS.rule;
   ctx.lineWidth = 1;
@@ -1139,8 +1167,7 @@ function renderCard(card) {
   ctx.stroke();
 
   ctx.fillStyle = COLORS.text;
-  ctx.font = fontString(26, true);
-  ctx.fillText(card.heading, PAD, PAD + 76);
+  fillFitted(card.heading, PAD, PAD + 76, 26, true, false, maxW);
 
   // Content
   let y = headerHeight + 6;
@@ -1166,8 +1193,7 @@ function renderCard(card) {
     ctx.lineTo(cssWidth - PAD, totalHeight - 44);
     ctx.stroke();
     ctx.fillStyle = COLORS.muted;
-    ctx.font = fontString(13, false, true);
-    ctx.fillText(card.footer, PAD, totalHeight - 20);
+    fillFitted(card.footer, PAD, totalHeight - 20, 13, false, true, maxW);
   }
 }
 
@@ -1250,7 +1276,7 @@ function showWelcome() {
     title: "Interactive Mathematical Glossary",
     heading: "Choose a term to begin",
     blocks: [
-      { kind: "p", text: "1. Pick a mathematical term from the dropdown menu above." },
+      { kind: "p", text: "1. Pick a mathematical term from the dropdown menu above. You can type to search, or press / to jump straight to the search box." },
       { kind: "p", text: "2. Press **Show Definition** to see the exact textbook definition." },
       { kind: "p", text: "3. Press **Show the Problem** to see a related textbook problem." },
       { kind: "p", text: "4. Press **Solution** for a complete step-by-step solution." },
@@ -1295,11 +1321,277 @@ document.getElementById("btnSolution").addEventListener("click", showSolution);
 document.getElementById("btnChallenge").addEventListener("click", showChallenge);
 document.getElementById("btnClear").addEventListener("click", clearCanvas);
 
-// When a new term is chosen, show its definition right away.
-termSelect.addEventListener("change", showDefinition);
+// When a new term is chosen in the real dropdown, show its definition right away.
+termSelect.addEventListener("change", () => {
+  updatePickerLabel();
+  showDefinition();
+});
 
 // Keep the drawing sharp and full-width if the window is resized.
 window.addEventListener("resize", redrawCurrentView);
 
+/* ---------------------------------------------------------
+   7. SEARCHABLE DROPDOWN (live filtering, grouped by unit)
+   --------------------------------------------------------- */
+
+const unitShort = { unit1: "Unit 1 · Ch. 5", unit2: "Unit 2 · Ch. 7" };
+
+const picker = document.getElementById("termPicker");
+const pickerButton = document.getElementById("pickerButton");
+const pickerPanel = document.getElementById("pickerPanel");
+const pickerValue = document.getElementById("pickerValue");
+const pickerUnit = document.getElementById("pickerUnit");
+const termSearch = document.getElementById("termSearch");
+const termList = document.getElementById("termList");
+const termCount = document.getElementById("termCount");
+
+let visibleOptions = []; // option <li> elements currently shown
+let activeOption = -1;   // which one is highlighted for the keyboard
+
+// Plain text of a marked-up string (used for searching definitions).
+function plainText(str) {
+  return str.replace(/#[fr]\{/g, " ").replace(/[{}*]/g, " ").replace(/\s+/g, " ");
+}
+
+// Does the text contain the search? "functions" also matches "function".
+function matchesSearch(text, query) {
+  const t = text.toLowerCase();
+  if (t.includes(query)) return true;
+  return query.length > 3 && query.endsWith("s") && t.includes(query.slice(0, -1));
+}
+
+// Put the matching part of a term name inside <mark> for highlighting.
+function highlightName(name, query) {
+  const fragment = document.createDocumentFragment();
+  if (!query) {
+    fragment.appendChild(document.createTextNode(name));
+    return fragment;
+  }
+  let q = query;
+  let start = name.toLowerCase().indexOf(q);
+  if (start === -1 && q.length > 3 && q.endsWith("s")) {
+    q = q.slice(0, -1);
+    start = name.toLowerCase().indexOf(q);
+  }
+  if (start === -1) {
+    fragment.appendChild(document.createTextNode(name));
+    return fragment;
+  }
+  const mark = document.createElement("mark");
+  mark.textContent = name.slice(start, start + q.length);
+  fragment.appendChild(document.createTextNode(name.slice(0, start)));
+  fragment.appendChild(mark);
+  fragment.appendChild(document.createTextNode(name.slice(start + q.length)));
+  return fragment;
+}
+
+// Rebuild the list for the current search, grouped under unit headings.
+function renderTermList(rawQuery) {
+  const query = rawQuery.trim().toLowerCase();
+  termList.innerHTML = "";
+  visibleOptions = [];
+  let total = 0;
+
+  Object.keys(units).forEach((unitKey) => {
+    const matches = [];
+    glossary.forEach((entry, index) => {
+      if (entry.unit !== unitKey) return;
+      const nameHit = !query || matchesSearch(entry.term, query);
+      const definitionHit = !nameHit && matchesSearch(plainText(entry.definition.join(" ")), query);
+      if (nameHit || definitionHit) matches.push({ entry, index, nameHit });
+    });
+    if (!matches.length) return;
+
+    // Terms whose names match come before terms that only match in the definition.
+    matches.sort((a, b) => Number(b.nameHit) - Number(a.nameHit));
+
+    const header = document.createElement("li");
+    header.className = "group-header";
+    header.setAttribute("role", "presentation");
+    header.innerHTML = `<span></span><span class="group-count"></span>`;
+    header.children[0].textContent = units[unitKey];
+    header.children[1].textContent = matches.length;
+    termList.appendChild(header);
+
+    matches.forEach(({ entry, index, nameHit }) => {
+      const li = document.createElement("li");
+      li.className = "option";
+      li.id = `term-option-${index}`;
+      li.dataset.index = index;
+      li.setAttribute("role", "option");
+      const isSelected = String(index) === termSelect.value;
+      li.setAttribute("aria-selected", isSelected ? "true" : "false");
+
+      const name = document.createElement("span");
+      name.appendChild(highlightName(entry.term, query));
+      li.appendChild(name);
+
+      if (!nameHit) {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "in definition";
+        li.appendChild(tag);
+      } else if (isSelected) {
+        const check = document.createElement("span");
+        check.className = "check";
+        check.textContent = "✓";
+        li.appendChild(check);
+      }
+
+      li.addEventListener("mousedown", (event) => event.preventDefault()); // keep focus in search box
+      li.addEventListener("click", () => chooseTerm(index));
+      li.addEventListener("mousemove", () => setActiveOption(visibleOptions.indexOf(li), false));
+
+      termList.appendChild(li);
+      visibleOptions.push(li);
+    });
+    total += matches.length;
+  });
+
+  if (!total) {
+    const empty = document.createElement("li");
+    empty.className = "empty";
+    empty.textContent = `No terms match “${rawQuery.trim()}”`;
+    termList.appendChild(empty);
+  }
+
+  termCount.textContent = `${total} of ${glossary.length}`;
+
+  // Highlight the selected term if it is visible, otherwise the first result.
+  const selectedPosition = visibleOptions.findIndex((li) => li.dataset.index === termSelect.value);
+  setActiveOption(query ? 0 : Math.max(selectedPosition, 0), true);
+}
+
+function setActiveOption(position, scroll) {
+  visibleOptions.forEach((li) => li.classList.remove("active"));
+  activeOption = visibleOptions.length ? Math.min(Math.max(position, 0), visibleOptions.length - 1) : -1;
+  if (activeOption === -1) {
+    termSearch.removeAttribute("aria-activedescendant");
+    return;
+  }
+  const li = visibleOptions[activeOption];
+  li.classList.add("active");
+  termSearch.setAttribute("aria-activedescendant", li.id);
+  if (scroll) li.scrollIntoView({ block: "nearest" });
+}
+
+function openPicker() {
+  if (!pickerPanel.hidden) return;
+  pickerPanel.hidden = false;
+  picker.classList.add("open");
+  pickerButton.setAttribute("aria-expanded", "true");
+  termSearch.value = "";
+  renderTermList("");
+  termSearch.focus();
+}
+
+function closePicker(returnFocus) {
+  if (pickerPanel.hidden) return;
+  pickerPanel.hidden = true;
+  picker.classList.remove("open");
+  pickerButton.setAttribute("aria-expanded", "false");
+  if (returnFocus) pickerButton.focus();
+}
+
+// Choosing a term updates the real <select> dropdown, then shows the definition.
+function chooseTerm(index) {
+  termSelect.value = String(index);
+  updatePickerLabel();
+  closePicker(true);
+  showDefinition();
+}
+
+function updatePickerLabel() {
+  const entry = selectedEntry();
+  pickerValue.textContent = entry ? entry.term : "Choose a term…";
+  pickerUnit.textContent = entry ? unitShort[entry.unit] : "";
+}
+
+pickerButton.addEventListener("click", () => {
+  if (pickerPanel.hidden) openPicker();
+  else closePicker(false);
+});
+
+pickerButton.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    openPicker();
+  }
+});
+
+termSearch.addEventListener("input", () => renderTermList(termSearch.value));
+
+termSearch.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    setActiveOption(activeOption + 1, true);
+  } else if (event.key === "ArrowUp") {
+    event.preventDefault();
+    setActiveOption(activeOption - 1, true);
+  } else if (event.key === "Enter") {
+    event.preventDefault();
+    if (activeOption !== -1) chooseTerm(Number(visibleOptions[activeOption].dataset.index));
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    closePicker(true);
+  } else if (event.key === "Tab") {
+    closePicker(false);
+  }
+});
+
+// Close the list when clicking anywhere else on the page.
+document.addEventListener("mousedown", (event) => {
+  if (!picker.contains(event.target)) closePicker(false);
+});
+
+// Press "/" anywhere (when not typing) to jump to the search box.
+document.addEventListener("keydown", (event) => {
+  const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
+  if (event.key === "/" && !typing) {
+    event.preventDefault();
+    openPicker();
+  }
+});
+
+/* ---------------------------------------------------------
+   8. DARK / LIGHT MODE TOGGLE
+   --------------------------------------------------------- */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  COLORS = THEMES[theme];
+  const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.title = label;
+  redrawCurrentView(); // redraw the canvas in the new colours
+}
+
+function savedTheme() {
+  try {
+    return localStorage.getItem("glossary-theme");
+  } catch (error) {
+    return null;
+  }
+}
+
+themeToggle.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try {
+    localStorage.setItem("glossary-theme", next);
+  } catch (error) {
+    /* storage not available – the toggle still works for this visit */
+  }
+});
+
+/* ---------------------------------------------------------
+   9. START
+   --------------------------------------------------------- */
+
 buildDropdown();
-showWelcome();
+updatePickerLabel();
+
+const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+applyTheme(savedTheme() || (prefersDark ? "dark" : "light")); // also draws the welcome screen
