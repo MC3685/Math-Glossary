@@ -891,7 +891,7 @@ const THEMES = {
 let COLORS = THEMES.light;
 let PAD = 34;            // inner padding of the canvas (smaller on phones)
 const BODY_SIZE = 17;    // body text size in px
-const MIN_HEIGHT = 520;  // smallest canvas height
+const MIN_HEIGHT = 800;  // smallest canvas height
 
 let currentView = "welcome"; // which button was pressed last
 
@@ -1198,7 +1198,21 @@ function renderCard(card) {
 }
 
 function selectedEntry() {
-  return glossary[Number(termSelect.value)];
+  if (termSelect.value === "") return null;
+  return glossary[Number(termSelect.value)] || null;
+}
+
+// Keep every term-dependent control synchronized with the selection state.
+function updateActionAvailability() {
+  const hasSelection = selectedEntry() !== null;
+
+  ["btnDefinition", "btnProblem", "btnSolution", "btnChallenge", "btnClear"].forEach((id) => {
+    const button = document.getElementById(id);
+    if (!button) return;
+
+    button.disabled = !hasSelection;
+    button.setAttribute("aria-disabled", String(!hasSelection));
+  });
 }
 
 function highlightButton(id) {
@@ -1212,6 +1226,7 @@ function highlightButton(id) {
 
 function showDefinition() {
   const entry = selectedEntry();
+  if (!entry) return;
   currentView = "definition";
   highlightButton("btnDefinition");
   renderCard({
@@ -1225,6 +1240,7 @@ function showDefinition() {
 
 function showProblem() {
   const entry = selectedEntry();
+  if (!entry) return;
   currentView = "problem";
   highlightButton("btnProblem");
   renderCard({
@@ -1238,6 +1254,7 @@ function showProblem() {
 
 function showSolution() {
   const entry = selectedEntry();
+  if (!entry) return;
   currentView = "solution";
   highlightButton("btnSolution");
   renderCard({
@@ -1251,6 +1268,7 @@ function showSolution() {
 
 function showChallenge() {
   const entry = selectedEntry();
+  if (!entry) return;
   currentView = "challenge";
   highlightButton("btnChallenge");
   renderCard({
@@ -1293,6 +1311,12 @@ function showWelcome() {
    --------------------------------------------------------- */
 
 function buildDropdown() {
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Select a term..";
+  placeholder.disabled = true;
+  placeholder.selected = true;
+  termSelect.appendChild(placeholder);
   Object.keys(units).forEach((unitKey) => {
     const group = document.createElement("optgroup");
     group.label = units[unitKey];
@@ -1308,6 +1332,11 @@ function buildDropdown() {
 }
 
 function redrawCurrentView() {
+  if (!selectedEntry()) {
+    currentView = "welcome";
+    showWelcome();
+    return;
+  }
   if (currentView === "definition") showDefinition();
   else if (currentView === "problem") showProblem();
   else if (currentView === "solution") showSolution();
@@ -1324,6 +1353,7 @@ document.getElementById("btnClear").addEventListener("click", clearCanvas);
 // When a new term is chosen in the real dropdown, show its definition right away.
 termSelect.addEventListener("change", () => {
   updatePickerLabel();
+  updateActionAvailability();
   showDefinition();
 });
 
@@ -1494,16 +1524,18 @@ function closePicker(returnFocus) {
 }
 
 // Choosing a term updates the real <select> dropdown, then shows the definition.
+// Choosing a term updates the real <select> dropdown, then shows the definition.
 function chooseTerm(index) {
   termSelect.value = String(index);
   updatePickerLabel();
+  updateActionAvailability();
   closePicker(true);
   showDefinition();
 }
 
 function updatePickerLabel() {
   const entry = selectedEntry();
-  pickerValue.textContent = entry ? entry.term : "Choose a term…";
+  pickerValue.textContent = entry ? entry.term : "Select a term..";
   pickerUnit.textContent = entry ? unitShort[entry.unit] : "";
 }
 
@@ -1589,9 +1621,37 @@ themeToggle.addEventListener("click", () => {
 /* ---------------------------------------------------------
    9. START
    --------------------------------------------------------- */
-
 buildDropdown();
 updatePickerLabel();
+updateActionAvailability();
+
+// Ensure disabled controls are visibly and consistently unavailable.
+if (!document.getElementById("glossary-disabled-button-styles")) {
+  const style = document.createElement("style");
+
+  style.id = "glossary-disabled-button-styles";
+
+  style.textContent = `
+    .buttons button:disabled,
+    .buttons button[aria-disabled="true"] {
+      opacity: 0.42;
+      color: var(--muted, #777);
+      background: var(--surface-muted, #e8e8e8);
+      border-color: var(--rule, #d5d5d5);
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+      pointer-events: none;
+    }
+
+    .buttons button:disabled:hover {
+      filter: none;
+      transform: none;
+    }
+  `;
+
+  document.head.appendChild(style);
+}
 
 const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
 applyTheme(savedTheme() || (prefersDark ? "dark" : "light")); // also draws the welcome screen
