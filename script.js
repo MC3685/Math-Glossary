@@ -49,18 +49,19 @@ const glossary = [
       `= f(0) = #f{75(0)}{(0 + 1)(0 + 2)} = #f{0}{2} = 0`,
       `**Step 4.** End behaviour: the degree of the numerator (1) is less than the degree of the denominator (2), so y = 0 is a horizontal asymptote.`,
       `**Step 5.** Table of values (in hundred thousands): f(1) = 12.50, f(1.41) = 12.87, f(2) = 12.50, f(5) = 8.93, f(10) = 5.68, f(25) = 2.67, f(50) = 1.41.`,
-      `**Step 6.** The maximum feature on a graphing calculator gives a maximum of about 12.87 when x ≈ 1.41.`,
+      `**Step 6.** The values rise and then fall between x = 1 and x = 2, so the peak is in that interval. Zoom in with more values:`,
+      `= f(1.2) ≈ 12.784     f(1.3) ≈ 12.846     f(1.4) ≈ 12.868     f(1.5) ≈ 12.857     f(1.6) ≈ 12.821`,
+      `The largest value is about 12.87, when x ≈ 1.4. Values around 1.41 also give about 12.87.`,
       `**Answer:** The population grows quickly to a peak of about 1 287 000 locusts after about 1.4 years. After that it declines steadily, to about 141 000 after 50 years. It keeps approaching 0 (the horizontal asymptote) but never reaches it.`
     ],
-    challengeSource: "p. 274, #14",
+    challengeSource: "p. 274, #14 a) to c)",
     challenge: [
       `Let`,
       `= f(x) = #f{3x − 1}{x² − 2x − 3},     g(x) = #f{x³ + 8}{x² + 9},`,
       `= h(x) = #f{x³ − 3x}{x + 1},     m(x) = #f{x² + x − 12}{x² − 4}`,
       `a) Which of these rational functions has a horizontal asymptote?`,
       `b) Which has an oblique asymptote?`,
-      `c) Which has no vertical asymptote?`,
-      `d) Graph y = m(x), showing the asymptotes and intercepts.`
+      `c) Which has no vertical asymptote?`
     ]
   },
   {
@@ -213,13 +214,13 @@ const glossary = [
       `= 0 < x < 1:   AP(0.5) = −4.5 < 0          1 < x < 5:   AP(2) = 1.5 > 0          x > 5:   AP(6) ≈ −0.83 < 0`,
       `**Answer:** AP(x) > 0 when 1 < x < 5. The company makes a positive average profit when it produces between 1000 and 5000 snowboards. At exactly 1000 and 5000 snowboards it breaks even, and beyond 5000 the average profit falls toward the oblique asymptote y = −x + 6, so the company loses money.`
     ],
-    challengeSource: "p. 274, #13",
+    challengeSource: "p. 274, #13 (adapted)",
     challenge: [
       `Use long division to rewrite`,
       `= f(x) = #f{2x³ − 7x² + 8x − 5}{x − 1}`,
       `in the form`,
       `= f(x) = ax² + bx + c + #f{k}{x − 1}`,
-      `What does this tell you about the end behaviour of the function? Graph the function. Include all asymptotes in your graph. Write the equations of the asymptotes.`
+      `What does this tell you about the end behaviour of the function? Write the equations of the asymptotes.`
     ]
   },
   {
@@ -229,22 +230,23 @@ const glossary = [
     definition: [
       `If a value of x can be zero in both the numerator and the denominator of a rational function (that is, if the numerator and denominator have a common linear factor), the result is a hole. This type of discontinuity is called a point discontinuity.`
     ],
-    problemSource: "Mid-Chapter Review, p. 277, #9",
+    problemSource: "Mid-Chapter Review, p. 277, #9 (adapted)",
     problem: [
-      `Create a rational function that has a domain of {x ∈ R | x ≠ −2} and no vertical asymptote. Describe the graph of this function.`
+      `A video game designer is programming the straight path of a moving platform. At x = −2 there is a teleport gate, so the platform must vanish at that one point and reappear right after it. There must be no other gaps and no infinite jump (no vertical asymptote). The game engine only accepts rational functions.`,
+      `Create a rational function for the platform's path that has a domain of {x ∈ R | x ≠ −2} and no vertical asymptote. Describe the graph of this function.`
     ],
     solution: [
       `**Step 1.** The only value removed from the domain is x = −2, so the denominator must be zero only at x = −2. Use x + 2 as the denominator.`,
-      `**Step 2.** For there to be no vertical asymptote at x = −2, the numerator must also be zero there. So x + 2 must be a common factor, which makes a hole instead.`,
+      `**Step 2.** For there to be no vertical asymptote at x = −2, the numerator must also be zero there. So x + 2 must be a common factor, which makes a hole (point discontinuity) instead of an asymptote.`,
       `**Step 3.** Choose a numerator that has x + 2 as a factor, such as x² − 4:`,
       `= f(x) = #f{x² − 4}{x + 2} = #f{(x − 2)(x + 2)}{x + 2}`,
       `**Step 4.** Divide out the common factor:`,
       `= f(x) = x − 2,   x ≠ −2`,
       `**Step 5.** Find the hole by substituting x = −2 into the simplified form:`,
       `= y = −2 − 2 = −4   ⟹   hole at (−2, −4)`,
-      `**Answer:** The graph is the straight line y = x − 2 (slope 1, y-intercept −2, x-intercept 2) with an open circle at (−2, −4). It has no vertical or horizontal asymptotes. Any function of the form`,
+      `**Answer:** The platform moves along the straight line y = x − 2 (slope 1, y-intercept −2, x-intercept 2), with a single missing point, a hole, at (−2, −4) where the teleport gate is. There are no vertical or horizontal asymptotes, so the platform never makes an infinite jump. Any function of the form`,
       `= f(x) = #f{(x + 2) g(x)}{x + 2},   where g(x) is a polynomial,`,
-      `would also work.`
+      `would also work (with the path following g(x)).`
     ],
     challengeSource: "p. 262, #3 c)",
     challenge: [
@@ -471,20 +473,24 @@ const glossary = [
     definition: [
       `an angle that is created by adding or subtracting two or more angles`
     ],
-    problemSource: "p. 400, #4 a) and e)",
+    problemSource: "p. 400, #4 a) and e) (adapted)",
     problem: [
-      `Determine the exact value of each trigonometric ratio.`,
-      `a) sin 75°`,
-      `e) cos 105°`
+      `An architect is designing a modern roof. One roof panel rises from the top of the wall at an angle of 75°, and the support strut under the overhang makes an angle of 105° with the floor. The laser-cutting machine needs exact values, not decimals.`,
+      `a) Determine the exact value of sin 75°.`,
+      `b) Determine the exact value of cos 105°.`,
+      `c) The roof panel is 4 m long. Use your answer to part a) to find the exact vertical height that the top of the panel reaches above the wall.`
     ],
     solution: [
       `**a)** Write 75° as a compound angle of special angles, 75° = 45° + 30°, and use sin (a + b) = sin a cos b + cos a sin b:`,
       `= sin 75° = sin (45° + 30°) = sin 45° cos 30° + cos 45° sin 30°`,
       `= = (#f{#r{2}}{2})(#f{#r{3}}{2}) + (#f{#r{2}}{2})(#f{1}{2}) = #f{#r{6}}{4} + #f{#r{2}}{4} = #f{#r{6} + #r{2}}{4} ≈ 0.9659`,
-      `**e)** Write 105° = 60° + 45° and use cos (a + b) = cos a cos b − sin a sin b:`,
+      `**b)** Write 105° = 60° + 45° and use cos (a + b) = cos a cos b − sin a sin b:`,
       `= cos 105° = cos (60° + 45°) = cos 60° cos 45° − sin 60° sin 45°`,
       `= = (#f{1}{2})(#f{#r{2}}{2}) − (#f{#r{3}}{2})(#f{#r{2}}{2}) = #f{#r{2} − #r{6}}{4} ≈ −0.2588`,
-      `The answer is negative, as it should be, because 105° is in quadrant II.`
+      `The answer is negative, as it should be, because 105° is in quadrant II.`,
+      `**c)** The panel is the hypotenuse of a right triangle, and its height is the side opposite the 75° angle:`,
+      `= height = 4 sin 75° = 4 · #f{#r{6} + #r{2}}{4} = #r{6} + #r{2} ≈ 3.86 m`,
+      `**Answer:** sin 75° = (#r{6} + #r{2})/4, cos 105° = (#r{2} − #r{6})/4, and the top of the panel is exactly #r{6} + #r{2} m (about 3.86 m) above the wall.`
     ],
     challengeSource: "p. 401, #17",
     challenge: [
@@ -506,14 +512,16 @@ const glossary = [
       `= cos (a − b) = cos a cos b + sin a sin b`,
       `= tan (a − b) = #f{tan a − tan b}{1 + tan a tan b}`
     ],
-    problemSource: "p. 401, #10",
+    problemSource: "p. 401, #10 (adapted)",
     problem: [
-      `α and β are acute angles in quadrant I, with`,
-      `= sin α = #f{7}{25}   and   cos β = #f{5}{13}`,
-      `Without using a calculator, determine the values of sin (α + β) and tan (α + β).`
+      `A construction crane has a two-part arm. The lower section is raised at an acute angle α above the horizontal, where`,
+      `= sin α = #f{7}{25}`,
+      `The upper section is tilted up by a further acute angle β relative to the lower section, where`,
+      `= cos β = #f{5}{13}`,
+      `So the upper section points at the compound angle α + β above the horizontal. Without using a calculator, determine the values of sin (α + β) and tan (α + β), the slope of the upper section.`
     ],
     solution: [
-      `**Step 1.** Find the missing sides with the Pythagorean theorem. Both angles are in quadrant I, so all ratios are positive.`,
+      `**Step 1.** Find the missing sides with the Pythagorean theorem. Both angles are acute (quadrant I), so all ratios are positive.`,
       `= α: adjacent = #r{25² − 7²} = #r{576} = 24   ⟹   cos α = #f{24}{25},  tan α = #f{7}{24}`,
       `= β: opposite = #r{13² − 5²} = #r{144} = 12   ⟹   sin β = #f{12}{13},  tan β = #f{12}{5}`,
       `**Step 2.** Use the sine addition formula:`,
@@ -523,7 +531,8 @@ const glossary = [
       `**Step 4.** Check using cos (α + β):`,
       `= cos (α + β) = #f{24}{25} · #f{5}{13} − #f{7}{25} · #f{12}{13} = #f{36}{325},     #f{323 ÷ 325}{36 ÷ 325} = #f{323}{36} ✓`,
       `**Answer:**`,
-      `= sin (α + β) = #f{323}{325}          tan (α + β) = #f{323}{36}`
+      `= sin (α + β) = #f{323}{325}          tan (α + β) = #f{323}{36} ≈ 8.97`,
+      `The upper section has a slope of about 8.97, so it rises almost 9 m for every 1 m across. It is very steep, close to vertical.`
     ],
     challengeSource: "Mid-Chapter Review, p. 411, #7",
     challenge: [
@@ -546,23 +555,25 @@ const glossary = [
       `**Double Angle Formula for Tangent**`,
       `= tan 2θ = #f{2 tan θ}{1 − tan² θ}`
     ],
-    problemSource: "p. 407, #9",
+    problemSource: "p. 407, #9 (adapted)",
     problem: [
-      `Jim needs to find the sine of #f{π}{8}. If he knows that`,
+      `Jim is installing a solar panel on the roof of a cabin. The panel is 2 m long and must be tilted at an angle of #f{π}{8} (22.5°) to the horizontal. His calculator battery is dead, but he knows that`,
       `= cos #f{π}{4} = #f{1}{#r{2}}`,
-      `how can he use this fact to find the sine of #f{π}{8}? What is his answer?`
+      `a) How can he use this fact to find the sine of #f{π}{8}? What is his answer?`,
+      `b) Use the exact value to find how much higher the top edge of the panel is than its bottom edge.`
     ],
     solution: [
-      `**Step 1.** π/4 is double π/8, so use the cosine double angle formula that only involves sine, with θ = π/8:`,
+      `**a) Step 1.** π/4 is double π/8, so use the cosine double angle formula that only involves sine, with θ = π/8:`,
       `= cos 2θ = 1 − 2 sin² θ   ⟹   cos #f{π}{4} = 1 − 2 sin² #f{π}{8}`,
       `**Step 2.** Substitute and solve for sin² (π/8):`,
       `= #f{1}{#r{2}} = 1 − 2 sin² #f{π}{8}`,
       `= 2 sin² #f{π}{8} = 1 − #f{#r{2}}{2} = #f{2 − #r{2}}{2}`,
       `= sin² #f{π}{8} = #f{2 − #r{2}}{4}`,
-      `**Step 3.** Take the square root:`,
-      `= sin #f{π}{8} = ± #f{#r{2 − #r{2}}}{2}`,
-      `**Step 4.** π/8 is in quadrant I, where sine is positive, so take the positive root:`,
-      `= sin #f{π}{8} = #f{#r{2 − #r{2}}}{2} ≈ 0.3827`
+      `**Step 3.** Take the square root. π/8 is in quadrant I, where sine is positive, so take the positive root:`,
+      `= sin #f{π}{8} = #f{#r{2 − #r{2}}}{2} ≈ 0.3827`,
+      `**b)** The panel is the hypotenuse, and the height difference is the side opposite the angle π/8:`,
+      `= height = 2 sin #f{π}{8} = 2 · #f{#r{2 − #r{2}}}{2} = #r{2 − #r{2}} ≈ 0.765 m`,
+      `**Answer:** sin (π/8) = #r{2 − #r{2}}/2, and the top edge of the panel is #r{2 − #r{2}} m, about 0.77 m (77 cm), higher than the bottom edge.`
     ],
     challengeSource: "p. 408, #12",
     challenge: [
@@ -579,23 +590,24 @@ const glossary = [
     definition: [
       `A mathematical statement that is true for all values of the given variables; any restrictions on the variables must be stated; for example, if an identity involves fractions, the denominator cannot be zero`
     ],
-    problemSource: "p. 417, #2",
+    problemSource: "p. 417, #9 b) (adapted)",
     problem: [
-      `a) Use a graphing calculator to graph f(x) = sin x and g(x) = tan x cos x for −2π ≤ x ≤ 2π.`,
-      `b) Write a trigonometric identity based on your graphs.`,
-      `c) Simplify one side of your identity to prove it is true.`,
-      `d) This identity is true for all real numbers, except where cos x = 0. Explain why.`
+      `Two engineers are writing software for a robotic arm. To calculate a force factor for a joint angle x, Priya's program uses the expression tan² x − sin² x, while Ben's program uses sin² x tan² x.`,
+      `a) Prove algebraically that the two programs always give the same result by proving the identity`,
+      `= tan² x − sin² x = sin² x tan² x`,
+      `b) State the restrictions on x. For which angles would both programs fail because the expressions are undefined?`
     ],
     solution: [
-      `**a)** The two graphs lie exactly on top of each other. The only difference is that g(x) has holes where cos x = 0 (x = ±π/2 and x = ±3π/2).`,
-      `**b)** Because the graphs coincide:`,
-      `= sin x = tan x cos x`,
-      `**c)** Simplify the right side, using the quotient identity tan x = sin x/cos x:`,
-      `= RS = tan x cos x = (#f{sin x}{cos x})(cos x) = sin x = LS`,
-      `LS = RS, so the identity is true.`,
-      `**d)** tan x is a fraction with cos x in the denominator, so it is undefined when cos x = 0:`,
-      `= tan x = #f{sin x}{cos x} is undefined when cos x = 0, that is, at x = #f{π}{2} + kπ, k ∈ I`,
-      `At those values the right side does not exist, even though sin x does. So the identity must state the restriction x ≠ π/2 + kπ.`
+      `**a)** Work on the left side only, writing tan x = sin x/cos x, and show that it becomes the right side.`,
+      `= LS = tan² x − sin² x = #f{sin² x}{cos² x} − sin² x     (quotient identity)`,
+      `= = sin² x (#f{1}{cos² x} − 1)     (factor out sin² x)`,
+      `= = sin² x (#f{1 − cos² x}{cos² x})     (common denominator)`,
+      `= = sin² x (#f{sin² x}{cos² x})     (Pythagorean identity: 1 − cos² x = sin² x)`,
+      `= = sin² x tan² x = RS`,
+      `LS = RS, so the equation is an identity. Both programs always give the same result.`,
+      `**b)** Both sides contain tan x = sin x/cos x, which is undefined when cos x = 0:`,
+      `= cos x = 0   ⟹   x = #f{π}{2} + kπ,   k ∈ I     (90°, 270°, …)`,
+      `**Answer:** The identity is true for all x, with the restriction x ≠ π/2 + kπ, k ∈ I. At those joint angles (90°, 270°, …), both programs would divide by zero and fail.`
     ],
     challengeSource: "p. 418, #17",
     challenge: [
@@ -609,27 +621,28 @@ const glossary = [
     definition: [
       `A trigonometric identity states the equivalence of two trigonometric expressions. It is written as an equation that involves trigonometric ratios, and the solution set is all real numbers for which the expressions on both sides of the equation are defined. As a result, the equation has an infinite number of solutions.`
     ],
-    problemSource: "p. 417, #8",
+    problemSource: "p. 417, #8 (adapted)",
     problem: [
-      `Prove that`,
-      `= #f{1 + tan x}{1 + cot x} = #f{1 − tan x}{cot x − 1}`
+      `Two students are coding the slope of a ramp in a skateboarding video game, where x is the angle of the ramp. Aiden's code calculates the slope as (1 + tan x)/(1 + cot x), and Maya's code uses (1 − tan x)/(cot x − 1). Prove that`,
+      `= #f{1 + tan x}{1 + cot x} = #f{1 − tan x}{cot x − 1}`,
+      `so that both versions of the code always give the same slope.`
     ],
     solution: [
       `Simplify each side separately, writing tan x = sin x/cos x and cot x = cos x/sin x.`,
-      `**Left side:**`,
+      `**Left side (Aiden's code):**`,
       `= LS = #f{1 + #f{sin x}{cos x}}{1 + #f{cos x}{sin x}} = #f{#f{cos x + sin x}{cos x}}{#f{sin x + cos x}{sin x}}     (common denominators)`,
       `= = #f{cos x + sin x}{cos x} × #f{sin x}{sin x + cos x}     (multiply by the reciprocal)`,
       `= = #f{sin x}{cos x} = tan x     (divide out sin x + cos x)`,
-      `**Right side:**`,
+      `**Right side (Maya's code):**`,
       `= RS = #f{1 − #f{sin x}{cos x}}{#f{cos x}{sin x} − 1} = #f{#f{cos x − sin x}{cos x}}{#f{cos x − sin x}{sin x}}`,
       `= = #f{cos x − sin x}{cos x} × #f{sin x}{cos x − sin x} = #f{sin x}{cos x} = tan x`,
-      `**Answer:** LS = RS = tan x, so the equation is an identity for all x where both sides are defined.`
+      `**Answer:** LS = RS = tan x, so the equation is an identity for all x where both sides are defined. Both students' code gives tan x, which is exactly the slope of a ramp at angle x (rise over run).`
     ],
-    challengeSource: "p. 418, #12 and #13",
+    challengeSource: "p. 418, #11 g) and j)",
     challenge: [
-      `Graph the expression`,
-      `= #f{sin x + sin 2x}{1 + cos x + cos 2x}`,
-      `and make a conjecture about another expression that is equivalent to this expression. Prove your conjecture.`
+      `Prove each identity.`,
+      `= g)   #f{1 + tan x}{1 − tan x} = tan (x + #f{π}{4})`,
+      `= j)   sec 2t = #f{csc t}{csc t − 2 sin t}`
     ]
   },
   {
@@ -673,22 +686,21 @@ const glossary = [
     definition: [
       `An example that shows a general statement to be false`
     ],
-    problemSource: "p. 417, #1 and #5 b)",
+    problemSource: "p. 417, #1 and #5 b) (adapted)",
     problem: [
-      `**#1** Jared claims that sin x = cos x is an identity, since`,
+      `Jared is coding a pendulum simulation for a physics game. To save time, he wants to use sin x everywhere the code needs cos x. He claims that sin x = cos x is an identity, since`,
       `= sin #f{π}{4} = cos #f{π}{4} = #f{#r{2}}{2}`,
-      `Use a counterexample to disprove his claim.`,
-      `**#5 b)** Give a counterexample to show that each equation is not an identity.`,
-      `= b)   1 − tan² x = sec² x`
+      `a) Use a counterexample to disprove his claim.`,
+      `b) Jared's teammate wrote 1 − tan² x in a spreadsheet where the formula needs sec² x. Give a counterexample to show that 1 − tan² x = sec² x is not an identity.`
     ],
     solution: [
-      `**#1** One value where both sides are equal does not prove an identity. An identity must be true for all values where both sides are defined. Try x = 0:`,
+      `**a)** One value where both sides are equal does not prove an identity. An identity must be true for all values where both sides are defined. Try x = 0, when the pendulum hangs straight down:`,
       `= LS = sin 0 = 0          RS = cos 0 = 1          0 ≠ 1`,
-      `So sin x = cos x is not an identity, and x = 0 is a counterexample.`,
-      `**#5 b)** Try x = π/4:`,
+      `So sin x = cos x is not an identity, and x = 0 is a counterexample. Jared's code would give wrong results.`,
+      `**b)** Try x = π/4:`,
       `= LS = 1 − tan² #f{π}{4} = 1 − 1² = 0`,
       `= RS = sec² #f{π}{4} = (#f{1}{cos #f{π}{4}})² = (#r{2})² = 2`,
-      `0 ≠ 2, so the equation is not an identity. (The Pythagorean identity is 1 + tan² x = sec² x.)`
+      `**Answer:** 0 ≠ 2, so 1 − tan² x = sec² x is not an identity, and x = π/4 is a counterexample. The correct Pythagorean identity is 1 + tan² x = sec² x, so the spreadsheet should use 1 + tan² x.`
     ],
     challengeSource: "p. 418, #15",
     challenge: [
@@ -702,12 +714,12 @@ const glossary = [
     definition: [
       `The counterclockwise angle between the initial arm and terminal arm of an angle in standard position; its value is between 0° and 360° (0 and 2π)`
     ],
-    problemSource: "Getting Started (Applying What You Know: Going for a Run), p. 387",
+    problemSource: "Getting Started (Applying What You Know: Going for a Run), p. 387 (adapted)",
     problem: [
       `Julie goes for a daily run in her local park. She parks her bike at point A and runs five times around the playing field, in a counterclockwise direction. The radius of the path that she runs is 200 m. This morning, she ran one-third of the way around the field, to point B, before realizing that she had left her heart-rate monitor on her bike. She ran in a straight line across the field, back to her bike, to get her monitor.`,
       `**How far did Julie run when she went across the field, back to her bike?**`,
-      `A. Draw a circle (centred at the origin) on graph paper, as shown, to represent the path that Julie runs. Write the coordinates of point A.`,
-      `B. Mark point B one-third of the way around the circle from point A. What is the radian measure of ∠AOB? Write the coordinates (r cos θ, r sin θ) of point B in terms of this angle.`,
+      `A. Place Julie's circular path on a coordinate grid, centred at the origin O, with point A on the positive x-axis. Write the coordinates of point A.`,
+      `B. Point B is one-third of the way around the circle from point A. What is the radian measure of ∠AOB? Write the coordinates (r cos θ, r sin θ) of point B in terms of this angle.`,
       `C. Use the distance formula, d = #r{(x₂ − x₁)² + (y₂ − y₁)²}, to calculate the distance from A to B.`,
       `D. What kind of triangle is △AOB? What are the lengths of AO and BO?`,
       `E. Verify your answer in part C using the cosine law.`,
