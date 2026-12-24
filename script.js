@@ -190,26 +190,28 @@ const glossary = [
     definition: [
       `an asymptote that is neither vertical nor horizontal, but slanted`
     ],
-    problemSource: "Chapter Review, p. 308, #3 d)",
+    problemSource: "p. 297, #11",
     problem: [
-      `For each function, determine the equations of any vertical asymptotes, the locations of any holes, and the existence of any horizontal or oblique asymptotes.`,
-      `= d)   y = #f{3x² − 2}{x − 1}`
+      `An economist for a sporting goods company estimates the revenue and cost functions for the production of a new snowboard. These functions are`,
+      `= R(x) = −x² + 10x     and     C(x) = 4x + 5,`,
+      `respectively, where x is the number of snowboards produced, in thousands. The average profit is defined by the function`,
+      `= AP(x) = #f{P(x)}{x},`,
+      `where P(x) is the profit function. Determine the production levels that make AP(x) > 0.`
     ],
     solution: [
-      `**Step 1.** Holes: check the numerator at x = 1.`,
-      `= 3(1)² − 2 = 1 ≠ 0`,
-      `There is no common factor, so there is no hole.`,
-      `**Step 2.** Vertical asymptote: the denominator is 0 at x = 1 and the numerator is not, so the vertical asymptote is x = 1.`,
-      `**Step 3.** The numerator's degree (2) is exactly one more than the denominator's degree (1). So there is an oblique asymptote and no horizontal asymptote.`,
-      `**Step 4.** Divide 3x² + 0x − 2 by x − 1 using long division:`,
-      `= 3x(x − 1) = 3x² − 3x;   subtract: (3x² + 0x) − (3x² − 3x) = 3x`,
-      `= bring down −2:   3x − 2`,
-      `= 3(x − 1) = 3x − 3;   subtract: (3x − 2) − (3x − 3) = 1`,
-      `The quotient is 3x + 3 and the remainder is 1, so`,
-      `= y = 3x + 3 + #f{1}{x − 1}`,
-      `**Step 5.** As x gets very large or very small, the remainder term disappears:`,
-      `= as x → ±∞,   #f{1}{x − 1} → 0,   so y → 3x + 3`,
-      `**Answer:** The function has a vertical asymptote at x = 1, no holes, no horizontal asymptote, and the oblique asymptote y = 3x + 3.`
+      `**Step 1.** Profit is revenue minus cost:`,
+      `= P(x) = R(x) − C(x) = (−x² + 10x) − (4x + 5) = −x² + 6x − 5`,
+      `**Step 2.** Write the average profit function. In this context x > 0 (x ≠ 0 is the restriction):`,
+      `= AP(x) = #f{−x² + 6x − 5}{x}`,
+      `**Step 3.** Divide each term by x. The numerator's degree (2) is one more than the denominator's degree (1), so the graph has an oblique asymptote:`,
+      `= AP(x) = #f{−x²}{x} + #f{6x}{x} − #f{5}{x} = −x + 6 − #f{5}{x}`,
+      `As x gets large, 5/x → 0, so the graph approaches the oblique asymptote y = −x + 6. This means that at high production levels, the average profit keeps falling along a slanted line and becomes more and more negative.`,
+      `**Step 4.** Solve AP(x) > 0. Factor the numerator:`,
+      `= −x² + 6x − 5 = −(x² − 6x + 5) = −(x − 1)(x − 5)`,
+      `= #f{−(x − 1)(x − 5)}{x} > 0`,
+      `**Step 5.** For x > 0 the denominator is positive, and the zeros of the numerator are x = 1 and x = 5. Test each interval:`,
+      `= 0 < x < 1:   AP(0.5) = −4.5 < 0          1 < x < 5:   AP(2) = 1.5 > 0          x > 5:   AP(6) ≈ −0.83 < 0`,
+      `**Answer:** AP(x) > 0 when 1 < x < 5. The company makes a positive average profit when it produces between 1000 and 5000 snowboards. At exactly 1000 and 5000 snowboards it breaks even, and beyond 5000 the average profit falls toward the oblique asymptote y = −x + 6, so the company loses money.`
     ],
     challengeSource: "p. 274, #13",
     challenge: [
@@ -657,11 +659,11 @@ const glossary = [
       `= d(7) = 4 + 2 sin (#f{7π}{6}) = 4 + 2(−#f{1}{2}) = 3 ✓`,
       `**Answer:** The water is 3 m deep at 7:00 a.m., 11:00 a.m., 7:00 p.m., and 11:00 p.m.`
     ],
-    challengeSource: "p. 437, #13",
+    challengeSource: "p. 437, #14",
     challenge: [
-      `Natasha is a marathon runner, and she likes to train on a 2π km stretch of rolling hills. The height, in kilometres, of the hills above sea level, relative to her home, can be modelled by the function`,
-      `= h(d) = 4 cos² d − 1`,
-      `where d is the distance travelled in kilometres. At what intervals in the stretch of rolling hills is the height above sea level, relative to Natasha's home, less than zero?`
+      `Solve the equation`,
+      `= 6 sin² x = 17 cos x + 11`,
+      `for x in the interval 0 ≤ x ≤ 2π.`
     ]
   },
   {
@@ -700,22 +702,30 @@ const glossary = [
     definition: [
       `The counterclockwise angle between the initial arm and terminal arm of an angle in standard position; its value is between 0° and 360° (0 and 2π)`
     ],
-    problemSource: "Getting Started, p. 386, #4",
+    problemSource: "Getting Started (Applying What You Know: Going for a Run), p. 387",
     problem: [
-      `P(−2, 2) lies on the terminal arm of an angle in standard position.`,
-      `a) Sketch the principal angle, θ.`,
-      `b) Determine the value of the related acute angle in radians.`,
-      `c) Determine the value of θ in radians.`
+      `Julie goes for a daily run in her local park. She parks her bike at point A and runs five times around the playing field, in a counterclockwise direction. The radius of the path that she runs is 200 m. This morning, she ran one-third of the way around the field, to point B, before realizing that she had left her heart-rate monitor on her bike. She ran in a straight line across the field, back to her bike, to get her monitor.`,
+      `**How far did Julie run when she went across the field, back to her bike?**`,
+      `A. Draw a circle (centred at the origin) on graph paper, as shown, to represent the path that Julie runs. Write the coordinates of point A.`,
+      `B. Mark point B one-third of the way around the circle from point A. What is the radian measure of ∠AOB? Write the coordinates (r cos θ, r sin θ) of point B in terms of this angle.`,
+      `C. Use the distance formula, d = #r{(x₂ − x₁)² + (y₂ − y₁)²}, to calculate the distance from A to B.`,
+      `D. What kind of triangle is △AOB? What are the lengths of AO and BO?`,
+      `E. Verify your answer in part C using the cosine law.`,
+      `F. How far did Julie run when she went across the field, back to her bike, to get her heart-rate monitor?`
     ],
     solution: [
-      `**a)** Put the vertex at the origin and the initial arm along the positive x-axis. Draw the terminal arm from the origin through P(−2, 2), which is in quadrant II. Draw θ counterclockwise from the initial arm to the terminal arm.`,
-      `**b)** Drop a perpendicular from P to the x-axis. This makes a right triangle with legs 2 and 2, and hypotenuse`,
-      `= r = #r{(−2)² + 2²} = #r{8} = 2#r{2}`,
-      `The related acute angle β satisfies`,
-      `= tan β = #f{opposite}{adjacent} = #f{2}{2} = 1   ⟹   β = #f{π}{4}`,
-      `This is the 45–45–90 special triangle.`,
-      `**c)** In quadrant II, the principal angle is π minus the related acute angle:`,
-      `= θ = π − #f{π}{4} = #f{3π}{4}`
+      `**A.** The circle is centred at the origin with radius 200 m. Point A is on the positive x-axis, so A = (200, 0).`,
+      `**B.** Julie runs counterclockwise from A, so OA is the initial arm and OB is the terminal arm. One-third of a full turn gives the principal angle:`,
+      `= ∠AOB = θ = #f{1}{3}(2π) = #f{2π}{3}   (120°)`,
+      `The terminal arm is in quadrant II, with related acute angle π − 2π/3 = π/3. Using the 30–60–90 special triangle, cos (2π/3) = −1/2 and sin (2π/3) = #r{3}/2:`,
+      `= B = (200 cos #f{2π}{3}, 200 sin #f{2π}{3}) = (200(−#f{1}{2}), 200(#f{#r{3}}{2})) = (−100, 100#r{3})`,
+      `**C.** Use the distance formula from A(200, 0) to B(−100, 100#r{3}):`,
+      `= d = #r{(−100 − 200)² + (100#r{3} − 0)²} = #r{90 000 + 30 000} = #r{120 000} = 200#r{3} ≈ 346.4 m`,
+      `**D.** OA and OB are both radii, so AO = BO = 200 m. △AOB is an isosceles triangle with a 120° angle between the equal sides.`,
+      `**E.** Cosine law with the 120° angle at O:`,
+      `= AB² = 200² + 200² − 2(200)(200) cos #f{2π}{3} = 80 000 − 80 000(−#f{1}{2}) = 120 000`,
+      `= AB = #r{120 000} = 200#r{3} ≈ 346.4 m ✓`,
+      `**F. Answer:** Julie ran about 346 m (exactly 200#r{3} m) across the field back to her bike.`
     ],
     challengeSource: "p. 437, #11",
     challenge: [
@@ -731,22 +741,26 @@ const glossary = [
     definition: [
       `The acute angle between the terminal arm of an angle in standard position and the x-axis, when the terminal arm lies in quadrant II, III, or IV.`
     ],
-    problemSource: "p. 427, #4",
+    problemSource: "p. 428, #12",
     problem: [
-      `Solve cos x = −0.8667, where 0° ≤ x ≤ 360°.`,
-      `a) How many solutions are possible?`,
-      `b) In which quadrants would you find the solutions?`,
-      `c) Determine the related angle for the equation, to the nearest degree.`,
-      `d) Determine all the solutions for the equation, to the nearest degree.`
+      `The height, in metres, of a nail in a water wheel above the surface of the water, as a function of time, can be modelled by the function`,
+      `= h(t) = −4 sin #f{π}{4}(t − 1) + 2.5`,
+      `where t is the time in seconds. During what periods of time is the nail below the water in the first 24 s that the wheel is rotating?`
     ],
     solution: [
-      `**a)** Cosine takes each value between −1 and 1 twice in one cycle, so there are 2 solutions.`,
-      `**b)** Cosine is negative in quadrants II and III (CAST rule).`,
-      `**c)** Use the positive value of the ratio to find the related angle:`,
-      `= β = cos⁻¹ (0.8667) ≈ 29.9° ≈ 30°`,
-      `**d)** Use the related angle in each quadrant:`,
-      `= Quadrant II: x = 180° − 30° = 150°          Quadrant III: x = 180° + 30° = 210°`,
-      `**Answer:** Check: cos 150° ≈ −0.8660 and cos 210° ≈ −0.8660. The solutions are x ≈ 150° and x ≈ 210°.`
+      `**Step 1.** The nail is below the water when h(t) < 0. Isolate the sine. Dividing by −4 reverses the inequality sign:`,
+      `= −4 sin #f{π}{4}(t − 1) + 2.5 < 0   ⟹   −4 sin #f{π}{4}(t − 1) < −2.5   ⟹   sin #f{π}{4}(t − 1) > 0.625`,
+      `**Step 2.** Let θ = (π/4)(t − 1). For 0 ≤ t ≤ 24, θ runs from −π/4 to 23π/4 (about 18.06). The period of h is 2π ÷ (π/4) = 8 s, so the pattern repeats every 8 s.`,
+      `**Step 3.** Find the related acute angle with a calculator (radian mode):`,
+      `= β = sin⁻¹ (0.625) ≈ 0.6751`,
+      `**Step 4.** Sine is positive in quadrants I and II, so sin θ = 0.625 when`,
+      `= θ = β ≈ 0.6751     and     θ = π − β ≈ 2.4665`,
+      `sin θ > 0.625 between these two angles. Adding 2π for each full turn gives (0.6751, 2.4665), (6.9583, 8.7497) and (13.2415, 15.0329). The next interval starts at 19.52, which is past 18.06, so it is outside the first 24 s.`,
+      `**Step 5.** Convert back to time using t = 4θ/π + 1:`,
+      `= θ = 0.6751 ⟹ t ≈ 1.86,     θ = 2.4665 ⟹ t ≈ 4.14   (then add 8 s each turn)`,
+      `**Step 6.** Check t = 3, which is inside the first interval:`,
+      `= h(3) = −4 sin #f{π}{4}(2) + 2.5 = −4 sin #f{π}{2} + 2.5 = −4 + 2.5 = −1.5 < 0 ✓`,
+      `**Answer:** In the first 24 s, the nail is below the water from about 1.86 s to 4.14 s, from 9.86 s to 12.14 s, and from 17.86 s to 20.14 s. That is about 2.3 s under water on each turn of the wheel.`
     ],
     challengeSource: "Chapter Self-Test, p. 441, #4",
     challenge: [
@@ -766,19 +780,26 @@ const glossary = [
       `= (#f{π}{6}, #f{π}{3}, and #f{π}{2});`,
       `used to determine the exact values of trigonometric ratios that include these as principal or related angles`
     ],
-    problemSource: "p. 427, #6 c), d), e)",
+    problemSource: "Lesson 7.6, p. 429 and p. 431 (Reflecting, question C)",
     problem: [
-      `Determine the solutions for each equation, where 0 ≤ θ ≤ 2π.`,
-      `= c)  cos θ = #f{#r{3}}{2}          d)  sin θ = −#f{#r{3}}{2}          e)  cos θ = −#f{1}{#r{2}}`
+      `A polarizing material is used in camera lens filters, LCD televisions, and sunglasses to reduce glare. In these examples, two polarizers are used to reduce the intensity of the light that enters your eyes.`,
+      `The amount of the reduction in light intensity, I, depends on θ, the acute angle formed between the axis of polarizer A and the axis of polarizer B. Malus's law states that`,
+      `= I = I₀ cos² θ,`,
+      `where I₀ is the intensity of the initial beam of light and I is the intensity of the light emerging from the polarizing material.`,
+      `**C.** How would the equation change if the intensity of light in an LCD television was reduced by 25%? What angle would be needed between the axis of polarizer A and the axis of polarizer B for this situation?`
     ],
     solution: [
-      `Use the 1–#r{3}–2 triangle (angles π/6, π/3, π/2) and the 1–1–#r{2} triangle (angles π/4, π/4, π/2).`,
-      `**c)** In the 30–60–90 triangle, cos (π/6) = #r{3}/2, so the related acute angle is π/6. Cosine is positive in quadrants I and IV:`,
-      `= θ = #f{π}{6}     or     θ = 2π − #f{π}{6} = #f{11π}{6}`,
-      `**d)** sin (π/3) = #r{3}/2, so the related acute angle is π/3. Sine is negative in quadrants III and IV:`,
-      `= θ = π + #f{π}{3} = #f{4π}{3}     or     θ = 2π − #f{π}{3} = #f{5π}{3}`,
-      `**e)** In the 45–45–90 triangle, cos (π/4) = 1/#r{2}, so the related acute angle is π/4. Cosine is negative in quadrants II and III:`,
-      `= θ = π − #f{π}{4} = #f{3π}{4}     or     θ = π + #f{π}{4} = #f{5π}{4}`
+      `**Step 1.** If the light intensity is reduced by 25%, then 75% of it gets through, so I = 0.75 I₀. The equation becomes`,
+      `= 0.75 I₀ = I₀ cos² θ`,
+      `**Step 2.** Divide both sides by I₀:`,
+      `= cos² θ = 0.75 = #f{3}{4}`,
+      `**Step 3.** Take the square root. θ is an acute angle, so cos θ is positive:`,
+      `= cos θ = #r{#f{3}{4}} = #f{#r{3}}{2}`,
+      `**Step 4.** Use the 30–60–90 special triangle (sides 1, #r{3}, 2). The cosine of 30° is adjacent over hypotenuse:`,
+      `= cos 30° = #f{#r{3}}{2}   ⟹   θ = 30°  (#f{π}{6})`,
+      `**Step 5.** Check:`,
+      `= I = I₀ cos² 30° = I₀ (#f{#r{3}}{2})² = #f{3}{4} I₀ = 0.75 I₀ ✓`,
+      `**Answer:** The equation becomes 0.75 I₀ = I₀ cos² θ, which simplifies to cos² θ = 0.75. The axis of polarizer B must be at exactly 30° (π/6) to the axis of polarizer A. The special triangle gives the exact angle with no calculator needed.`
     ],
     challengeSource: "p. 428, #13",
     challenge: [
@@ -813,11 +834,11 @@ const glossary = [
       `= t(182) = −28 cos #f{2π(182)}{365} + 10 ≈ −28(−1) + 10 = 38 °C ≥ 32 °C ✓`,
       `**Answer:** The air conditioners run from about day 144 to day 221, which is about May 24 to August 9 in a non-leap year.`
     ],
-    challengeSource: "p. 428, #12",
+    challengeSource: "p. 428, #15",
     challenge: [
-      `The height, in metres, of a nail in a water wheel above the surface of the water, as a function of time, can be modelled by the function`,
-      `= h(t) = −4 sin #f{π}{4}(t − 1) + 2.5`,
-      `where t is the time in seconds. During what periods of time is the nail below the water in the first 24 s that the wheel is rotating?`
+      `Explain why the value of the function`,
+      `= f(x) = 25 sin #f{π}{50}(x + 20) − 55`,
+      `at x = 3 is the same as the value of the function at x = 7.`
     ]
   },
   {
@@ -827,28 +848,26 @@ const glossary = [
     definition: [
       `The expression on which a function operates; for example, in sin (x + π), sin is the function and x + π is the argument`
     ],
-    problemSource: "p. 437, #9 c)",
+    problemSource: "p. 437, #13",
     problem: [
-      `Solve each equation in the interval 0 ≤ x ≤ 2π. Round to two decimal places, if necessary.`,
-      `= c)   4 cos 2x + 10 sin x − 7 = 0`
+      `Natasha is a marathon runner, and she likes to train on a 2π km stretch of rolling hills. The height, in kilometres, of the hills above sea level, relative to her home, can be modelled by the function`,
+      `= h(d) = 4 cos² d − 1`,
+      `where d is the distance travelled in kilometres. At what intervals in the stretch of rolling hills is the height above sea level, relative to Natasha's home, less than zero?`
     ],
     solution: [
-      `**Step 1.** The arguments do not match: cos 2x has argument 2x, but sin x has argument x. Rewrite cos 2x with a double angle formula that only involves sin x:`,
-      `= cos 2x = 1 − 2 sin² x`,
-      `**Step 2.** Substitute, simplify and factor:`,
-      `= 4(1 − 2 sin² x) + 10 sin x − 7 = 0`,
-      `= −8 sin² x + 10 sin x − 3 = 0`,
-      `= 8 sin² x − 10 sin x + 3 = 0`,
-      `= (4 sin x − 3)(2 sin x − 1) = 0`,
-      `**Step 3.** Solve each factor:`,
-      `= sin x = #f{1}{2}     or     sin x = #f{3}{4}`,
-      `**Step 4.** sin x = 1/2 gives the special angle π/6. Sine is positive in quadrants I and II:`,
-      `= x = #f{π}{6} ≈ 0.52          x = #f{5π}{6} ≈ 2.62`,
-      `**Step 5.** sin x = 3/4 gives a related angle from the calculator:`,
-      `= β = sin⁻¹ (0.75) ≈ 0.85   ⟹   x ≈ 0.85   and   x ≈ π − 0.85 ≈ 2.29`,
-      `**Step 6.** Check x = π/6:`,
-      `= 4 cos #f{π}{3} + 10 sin #f{π}{6} − 7 = 4(#f{1}{2}) + 10(#f{1}{2}) − 7 = 0 ✓`,
-      `**Answer:** The solutions are x ≈ 0.52, 0.85, 2.29, and 2.62.`
+      `**Step 1.** We need h(d) < 0 for 0 ≤ d ≤ 2π. The function has a squared cosine. Rewrite it with the double angle formula cos 2d = 2 cos² d − 1, which changes the **argument** from d to 2d:`,
+      `= h(d) = 4 cos² d − 1 = 2(2 cos² d − 1) + 1 = 2 cos 2d + 1`,
+      `**Step 2.** Set up the inequality with the new argument:`,
+      `= 2 cos 2d + 1 < 0   ⟹   cos 2d < −#f{1}{2}`,
+      `**Step 3.** Let u = 2d. Since 0 ≤ d ≤ 2π, the argument u runs from 0 to 4π (two full cycles).`,
+      `**Step 4.** cos u = −1/2 has related acute angle π/3 (30–60–90 special triangle). Cosine is negative in quadrants II and III:`,
+      `= u = #f{2π}{3}, #f{4π}{3}   and, one cycle later,   u = #f{8π}{3}, #f{10π}{3}`,
+      `cos u < −1/2 between each pair: 2π/3 < u < 4π/3 and 8π/3 < u < 10π/3.`,
+      `**Step 5.** Divide by 2 to return to d:`,
+      `= #f{π}{3} < d < #f{2π}{3}     or     #f{4π}{3} < d < #f{5π}{3}`,
+      `**Step 6.** Check d = π/2, which is in the first interval:`,
+      `= h(#f{π}{2}) = 4 cos² #f{π}{2} − 1 = 4(0) − 1 = −1 < 0 ✓`,
+      `**Answer:** The hills are below the height of Natasha's home when π/3 < d < 2π/3 (about 1.05 km to 2.09 km) and when 4π/3 < d < 5π/3 (about 4.19 km to 5.24 km).`
     ],
     challengeSource: "p. 437, #18",
     challenge: [
